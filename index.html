@@ -309,6 +309,85 @@
     select { max-width: 100%; }
     .control-group { flex-wrap: wrap; max-width: 100%; }
     html, body { overflow-x: hidden; }
+
+    /* ====== INTEGRAÇÃO MAHAVATAR BABAJI (24 AULAS + 226 GLOSSÁRIO + 392 VÍDEOS) ====== */
+    .babaji-panel {
+      background: #FFFFFF;
+      border: 2px solid var(--border-light);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin: 26px 0;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .babaji-gl-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #FFFBEB;
+      border: 1.5px solid #F59E0B;
+      color: #92400E;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .babaji-gl-pill:hover {
+      background: #FEF3C7;
+      transform: translateY(-1px);
+    }
+    .babaji-az-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 12px 0;
+    }
+    .babaji-az-btn {
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--navy-accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .babaji-az-btn.active {
+      background: var(--navy-accent);
+      color: #FFFFFF;
+      border-color: var(--navy-accent);
+    }
+    .babaji-gl-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-light);
+      border-left: 5px solid var(--gold-bright);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+    }
+    .babaji-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .babaji-modal-box {
+      background: #FFFFFF;
+      border: 2px solid var(--gold-border);
+      border-radius: 16px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+
   </style>
 </head>
 <body>
@@ -385,6 +464,8 @@
     <div class="quick-nav">
       <a class="btn btn-navy" id="navBtnPerguntar" href="#secao-perguntar">💬 Pergunte ao Guru</a>
       <a class="btn btn-navy" id="navBtn365" href="#secao-curso-365">📅 Curso de 365 Dias</a>
+      <a class="btn btn-gold" id="navBtnBabajiLessons" href="#secao-aulas-babaji">🕉️ 24 Aulas Babaji &amp; 392 Vídeos</a>
+      <a class="btn btn-navy" id="navBtnBabajiGlossary" href="#secao-super-glossario">📖 Super Glossário A–Z (226)</a>
       <a class="btn btn-gold" id="navBtnCartas" href="#secao-cartas-cristo">📜 Cartas de Cristo (1 a 9 + Adendos)</a>
       <a class="btn" id="navBtnReader" href="#readerPanelSection">🎙️ Leitor com Áudio Sincronizado</a>
       <a class="btn" id="navBtn13Titles" href="#secao-13-titulos">📑 Todos os 13 Capítulos</a>
@@ -402,6 +483,8 @@
         <a class="btn btn-navy" id="btnDlMasterPdf" href="conteudo/ebook_completo/O_GURU_Compendio_Sagrado_pt-BR.pdf" download>📥 E-book Mestre Unificado (PDF)</a>
         <a class="btn btn-gold" id="btnDl365Pdf" href="conteudo/curso_365_dias_pdf/Plano_de_Estudo_365_Dias_O_GURU_pt-BR.pdf" download>📅 Plano de Estudo 365 Dias (PDF)</a>
         <a class="btn btn-navy" id="btnDlCartasPdf" href="conteudo/cartas_de_cristo_pdfs/Cartas_de_Cristo_1_a_9_e_Adendos_Completo_pt-BR.pdf" download>📜 Cartas de Cristo 1-9 & Adendos (PDF)</a>
+        <a class="btn btn-gold" id="btnDlBabajiPdf" href="conteudo/ebook_completo/Babaji_Master_EBook_and_Super_Glossary.pdf" download>📥 E-Book &amp; Glossário Babaji (PDF • 128p)</a>
+        <a class="btn btn-navy" id="btnOpenBabajiGDoc" href="https://docs.google.com/document/d/1XdP9TrY82Y5bUJjeZ7UtgUTzBpAhAOEpwX68RQws3kI/edit" target="_blank" rel="noopener">🌐 Google Doc Mestre Babaji ↗</a>
       </div>
     </div>
 
@@ -422,6 +505,78 @@
 
       <div class="course-day-card" id="courseDayContentBox"></div>
     </section>
+
+
+    <!-- 6B. TRILHA COMPLETA: 24 AULAS MESTRAS DE MAHAVATAR BABAJI & 392 VÍDEOS FILTRADOS -->
+    <section class="babaji-panel" id="secao-aulas-babaji">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; padding-bottom:14px; border-bottom:2px solid var(--border-light);">
+        <div>
+          <span id="babajiLessonsKicker" style="font-size:0.78rem; font-weight:800; color:var(--gold-accent); text-transform:uppercase; letter-spacing:0.8px;">🏔️ Linhagem Imortal</span>
+          <h2 id="babajiLessonsHeading" style="font-size:1.38rem; color:var(--navy-accent); margin-top:2px;">🕉️ 24 Aulas Mestras de Mahavatar Babaji</h2>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <select id="selBabajiCat" onchange="filtrarCatAulaBabaji(this.value)" style="padding:7px 10px; border:1.5px solid #CBD5E1; border-radius:8px; font-weight:600;"></select>
+          <button class="btn" id="btnPrevBabajiCh" onclick="mudarAulaBabaji(-1)">◀</button>
+          <select id="selBabajiCh" onchange="selecionarAulaBabaji(parseInt(this.value,10))" style="padding:7px 10px; border:1.5px solid #CBD5E1; border-radius:8px; font-weight:700; color:var(--navy-accent);"></select>
+          <button class="btn" id="btnNextBabajiCh" onclick="mudarAulaBabaji(1)">▶</button>
+        </div>
+      </div>
+
+      <div id="babajiActiveLessonBox" style="margin-top:16px;"></div>
+
+      <details style="margin-top:20px; border-top:1.5px solid var(--border-light); padding-top:14px;">
+        <summary id="babajiVideosDrawerSummary" style="cursor:pointer; font-weight:800; color:var(--navy-accent); font-size:1.02rem;">🎬 Explorar &amp; Filtrar Todos os 392 Vídeos Transcritos</summary>
+        <div style="margin-top:14px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <input type="search" id="inpBabajiVideoSearch" oninput="renderizarTabela392VideosBabaji()" style="flex:1; min-width:220px; padding:8px 12px; border:1.5px solid #CBD5E1; border-radius:8px;" />
+            <select id="selBabajiVideoCat" onchange="renderizarTabela392VideosBabaji()" style="padding:8px 10px; border:1.5px solid #CBD5E1; border-radius:8px;"></select>
+            <select id="selBabajiVideoCh" onchange="renderizarTabela392VideosBabaji()" style="padding:8px 10px; border:1.5px solid #CBD5E1; border-radius:8px;"></select>
+          </div>
+          <div id="babajiVideoCountInfo" style="font-size:0.82rem; color:var(--text-muted); margin-bottom:6px;"></div>
+          <div style="max-height:460px; overflow-y:auto; border:1px solid var(--border-light); border-radius:10px;">
+            <table style="width:100%; border-collapse:collapse; font-size:0.88rem;">
+              <thead style="background:var(--bg-soft); position:sticky; top:0;">
+                <tr>
+                  <th style="padding:8px 10px; text-align:left;">#</th>
+                  <th style="padding:8px 10px; text-align:left;">Vídeo (YouTube)</th>
+                  <th style="padding:8px 10px; text-align:left;">Categoria / Aula</th>
+                  <th style="padding:8px 10px; text-align:left;">Min</th>
+                  <th style="padding:8px 10px; text-align:left;">Doc</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyBabaji392Videos"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 6C. SUPER GLOSSÁRIO ENCICLOPÉDICO A–Z (226 VERBETES EXPLICATIVOS) -->
+    <section class="babaji-panel" id="secao-super-glossario">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; padding-bottom:12px; border-bottom:2px solid var(--border-light);">
+        <div>
+          <span id="babajiGlossaryKicker" style="font-size:0.78rem; font-weight:800; color:var(--gold-accent); text-transform:uppercase; letter-spacing:0.8px;">📚 Enciclopédia Espiritual</span>
+          <h2 id="babajiGlossaryHeading" style="font-size:1.38rem; color:var(--navy-accent); margin-top:2px;">📖 Super Glossário Enciclopédico A–Z (226 Verbetes)</h2>
+        </div>
+        <span id="babajiGlossaryCounter" style="background:var(--navy-accent); color:#fff; font-size:0.82rem; font-weight:800; padding:5px 12px; border-radius:99px;">226</span>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
+        <input type="search" id="inpBabajiGlossarySearch" oninput="renderizarSuperGlossarioBabaji()" style="flex:1; min-width:250px; padding:10px 14px; border:1.5px solid #94A3B8; border-radius:8px; font-size:0.95rem;" />
+        <select id="selBabajiGlossaryDomain" onchange="renderizarSuperGlossarioBabaji()" style="padding:10px 12px; border:1.5px solid #CBD5E1; border-radius:8px; font-weight:600;"></select>
+        <button class="btn" id="btnBabajiGlossaryReset" onclick="resetarSuperGlossarioBabaji()">Limpar</button>
+      </div>
+
+      <div class="babaji-az-bar" id="babajiAzBar"></div>
+      <div id="babajiGlossaryContainer" style="margin-top:12px;"></div>
+    </section>
+
+    <!-- MODAL INSTANTÂNEO DE VERBETE DO SUPER GLOSSÁRIO (ACIONADO DIRETO DAS 365 AULAS OU DO ORÁCULO) -->
+    <div class="babaji-modal-backdrop" id="babajiGlossaryModal" onclick="if(event.target===this) fecharModalGlossarioBabaji()">
+      <div class="babaji-modal-box">
+        <div id="babajiGlossaryModalContent"></div>
+      </div>
+    </div>
 
     <!-- 6. PAINEL DE LEITURA SINCRONIZADA PALAVRA POR PALAVRA -->
     <section class="reader-panel" id="readerPanelSection">
@@ -506,7 +661,9 @@
     </div>
   </main>
 
+  <script src="conteudo/ebook_completo/babaji_6langs_data.js"></script>
   <script>
+    const BABAJI_UI = {"pt-BR": {"nav_lessons": "🕉️ 24 Aulas Babaji & 392 Vídeos", "nav_glossary": "📖 Super Glossário A–Z (226)", "btn_dl_babaji_pdf": "📥 E-Book & Glossário Babaji (PDF • 128p)", "btn_open_babaji_gdoc": "🌐 Google Doc Mestre Babaji ↗", "day_babaji_badge": "🕉️ Conexão Direta Mahavatar Babaji & Prática Desta Aula", "day_babaji_lesson_lbl": "Aula Mestra Relacionada:", "day_open_lesson_btn": "📖 Abrir Aula Completa", "day_watch_vid_btn": "🎬 Vídeo Original", "day_raw_doc_btn": "📄 Transcrição (Doc)", "day_orig_en_toggle": "Ver citação original em Inglês (EN)", "day_glossary_lbl": "📖 Conceitos-Chave do Super Glossário Nesta Aula (Toque para Explicação Completa):", "or_babaji_title": "🕉️ Ensinamento de Mahavatar Babaji:", "or_glossary_title": "📖 Conceito-Chave no Super Glossário:", "or_open_glossary_btn": "🔍 Abrir os 5 Blocos Explicativos", "sec_lessons_kicker": "🏔️ Linhagem Imortal do Himalaia • 392 Vídeos Transcritos (130,4 Horas)", "sec_lessons_heading": "🕉️ 24 Aulas Mestras de Mahavatar Babaji (8 Categorias)", "filter_all_cats": "Todas as 8 Categorias (24 Aulas)", "prev_lesson": "◀ Aula Anterior", "next_lesson": "Próxima Aula ▶", "lbl_takeaways": "✨ Pontos-Chave Espirituais da Aula:", "lbl_voices": "🎙️ Vozes da Transmissão (Trechos Reais dos Vídeos):", "lbl_practice_box": "🧘 Protocolo Prático Diário Desta Aula:", "btn_send_to_reader": "📖 Ler no Painel Sincronizado Acima", "btn_activate_hz": "🎵 Ativar Vibração", "videos_drawer_summary": "🎬 Explorar & Filtrar Todos os 392 Vídeos Transcritos por Categoria ou Palavra-Chave", "videos_search_ph": "Buscar vídeo por número (#009), título ou tema...", "videos_all_ch": "Todas as 24 Aulas", "sec_glossary_kicker": "📚 Enciclopédia Espiritual & Prática • 100% Cruzada com os 392 Vídeos", "sec_glossary_heading": "📖 Super Glossário Enciclopédico A–Z (226 Verbetes Explicativos)", "gl_search_ph": "Buscar conceito, termo em Sânscrito (Kriya, Karma, Ajna, Sushumna, Ojas, 528Hz, 963Hz, Solidão...)", "gl_all_domains": "Todos os 8 Domínios Espirituais", "gl_reset": "Limpar Filtros", "gl_all_btn": "Todos", "gl_showing": "Exibindo {n} de {tot} verbetes", "gl_b1": "1. Definição & Essência Central:", "gl_b2": "2. Mecanismo Espiritual & Energético:", "gl_b3": "3. Aplicação Prática no Dia a Dia:", "gl_b4": "4. Trecho Autêntico da Transmissão:", "gl_b5": "5. Termos Relacionados & Vídeos:", "gl_videos_count": "{v} vídeos • {m} ocorrências", "modal_close": "✕ Fechar"}, "en-US": {"nav_lessons": "🕉️ 24 Babaji Lessons & 392 Videos", "nav_glossary": "📖 Super Glossary A–Z (226)", "btn_dl_babaji_pdf": "📥 Babaji E-Book & Glossary (PDF • 128p)", "btn_open_babaji_gdoc": "🌐 Master Babaji Google Doc ↗", "day_babaji_badge": "🕉️ Direct Mahavatar Babaji Connection & Lesson Practice", "day_babaji_lesson_lbl": "Related Master Lesson:", "day_open_lesson_btn": "📖 Open Full Lesson", "day_watch_vid_btn": "🎬 Original Video", "day_raw_doc_btn": "📄 Transcript (Doc)", "day_orig_en_toggle": "View original English quote", "day_glossary_lbl": "📖 Super Glossary Key Concepts in This Lesson (Tap for Deep 5-Part Explanation):", "or_babaji_title": "🕉️ Mahavatar Babaji Teaching:", "or_glossary_title": "📖 Key Concept from the Super Glossary:", "or_open_glossary_btn": "🔍 Open Full 5-Part Explanation", "sec_lessons_kicker": "🏔️ Immortal Himalayan Lineage • 392 Transcribed Videos (130.4 Hours)", "sec_lessons_heading": "🕉️ 24 Master Lessons of Mahavatar Babaji (8 Categories)", "filter_all_cats": "All 8 Categories (24 Lessons)", "prev_lesson": "◀ Previous Lesson", "next_lesson": "Next Lesson ▶", "lbl_takeaways": "✨ Key Spiritual Takeaways:", "lbl_voices": "🎙️ Voices From the Transmissions (Verbatim Video Excerpts):", "lbl_practice_box": "🧘 Daily Guided Practice Protocol:", "btn_send_to_reader": "📖 Read in Synced Panel Above", "btn_activate_hz": "🎵 Activate Frequency", "videos_drawer_summary": "🎬 Browse & Filter All 392 Transcribed Videos by Category or Keyword", "videos_search_ph": "Search video number (#009), title, or topic...", "videos_all_ch": "All 24 Lessons", "sec_glossary_kicker": "📚 Spiritual & Practical Encyclopedia • Cross-Referenced with 392 Videos", "sec_glossary_heading": "📖 Master Encyclopedic Super Glossary A–Z (226 Deep Entries)", "gl_search_ph": "Search any concept, Sanskrit term (Kriya, Karma, Ajna, Sushumna, Ojas, 528Hz, 963Hz, Solitude...)", "gl_all_domains": "All 8 Spiritual Domains", "gl_reset": "Reset Filters", "gl_all_btn": "All", "gl_showing": "Showing {n} of {tot} entries", "gl_b1": "1. Definition & Core Essence:", "gl_b2": "2. Spiritual & Energetic Mechanism:", "gl_b3": "3. Practical Daily Application:", "gl_b4": "4. Verbatim Corpus Teaching:", "gl_b5": "5. Related Terms & Video References:", "gl_videos_count": "{v} videos • {m} occurrences", "modal_close": "✕ Close"}, "es-ES": {"nav_lessons": "🕉️ 24 Clases Babaji y 392 Vídeos", "nav_glossary": "📖 Súper Glosario A–Z (226)", "btn_dl_babaji_pdf": "📥 E-Book y Glosario Babaji (PDF • 128p)", "btn_open_babaji_gdoc": "🌐 Google Doc Maestro Babaji ↗", "day_babaji_badge": "🕉️ Conexión Directa Mahavatar Babaji y Práctica de la Clase", "day_babaji_lesson_lbl": "Clase Maestra Relacionada:", "day_open_lesson_btn": "📖 Abrir Clase Completa", "day_watch_vid_btn": "🎬 Vídeo Original", "day_raw_doc_btn": "📄 Transcripción (Doc)", "day_orig_en_toggle": "Ver cita original en inglés (EN)", "day_glossary_lbl": "📖 Conceptos Clave del Súper Glosario en Esta Clase (Toca para Explicación Completa):", "or_babaji_title": "🕉️ Enseñanza de Mahavatar Babaji:", "or_glossary_title": "📖 Concepto Clave del Súper Glosario:", "or_open_glossary_btn": "🔍 Abrir los 5 Bloques Explicativos", "sec_lessons_kicker": "🏔️ Linaje Inmortal del Himalaya • 392 Vídeos Transcritos (130,4 Horas)", "sec_lessons_heading": "🕉️ 24 Clases Maestras de Mahavatar Babaji (8 Categorías)", "filter_all_cats": "Todas las 8 Categorías (24 Clases)", "prev_lesson": "◀ Clase Anterior", "next_lesson": "Siguiente Clase ▶", "lbl_takeaways": "✨ Puntos Espirituales Clave:", "lbl_voices": "🎙️ Voces de la Transmisión (Extractos Reales):", "lbl_practice_box": "🧘 Protocolo Práctico Diario:", "btn_send_to_reader": "📖 Leer en el Panel Superior", "btn_activate_hz": "🎵 Activar Vibración", "videos_drawer_summary": "🎬 Explorar y Filtrar los 392 Vídeos Transcritos por Categoría o Palabra Clave", "videos_search_ph": "Buscar vídeo (#009), título o tema...", "videos_all_ch": "Todas las 24 Clases", "sec_glossary_kicker": "📚 Enciclopedia Espiritual y Práctica • 392 Vídeos Indexados", "sec_glossary_heading": "📖 Súper Glosario Enciclopédico A–Z (226 Entradas Explicativas)", "gl_search_ph": "Buscar concepto o término sánscrito (Kriya, Karma, Ajna, Sushumna, Ojas, 528Hz, 963Hz...)", "gl_all_domains": "Todos los 8 Dominios Espirituales", "gl_reset": "Limpiar Filtros", "gl_all_btn": "Todos", "gl_showing": "Mostrando {n} de {tot} entradas", "gl_b1": "1. Definición y Esencia Central:", "gl_b2": "2. Mecanismo Espiritual y Energético:", "gl_b3": "3. Aplicación Práctica Diaria:", "gl_b4": "4. Extracto Auténtico de la Transmisión:", "gl_b5": "5. Términos Relacionados y Vídeos:", "gl_videos_count": "{v} vídeos • {m} apariciones", "modal_close": "✕ Cerrar"}, "fr-FR": {"nav_lessons": "🕉️ 24 Cours Babaji & 392 Vidéos", "nav_glossary": "📖 Super Glossaire A–Z (226)", "btn_dl_babaji_pdf": "📥 E-Book & Glossaire Babaji (PDF • 128p)", "btn_open_babaji_gdoc": "🌐 Google Doc Maître Babaji ↗", "day_babaji_badge": "🕉️ Connexion Directe Mahavatar Babaji & Pratique du Cours", "day_babaji_lesson_lbl": "Leçon Maîtresse Associée :", "day_open_lesson_btn": "📖 Ouvrir la Leçon Complète", "day_watch_vid_btn": "🎬 Vidéo Originale", "day_raw_doc_btn": "📄 Transcription (Doc)", "day_orig_en_toggle": "Voir la citation originale en anglais (EN)", "day_glossary_lbl": "📖 Concepts Clés du Super Glossaire dans ce Cours (Toucher pour Explication Complète) :", "or_babaji_title": "🕉️ Enseignement de Mahavatar Babaji :", "or_glossary_title": "📖 Concept Clé du Super Glossaire :", "or_open_glossary_btn": "🔍 Ouvrir les 5 Blocs Explicatifs", "sec_lessons_kicker": "🏔️ Lignée Immortelle de l'Himalaya • 392 Vidéos Transcrites (130,4 Heures)", "sec_lessons_heading": "🕉️ 24 Leçons Maîtresses de Mahavatar Babaji (8 Catégories)", "filter_all_cats": "Toutes les 8 Catégories (24 Leçons)", "prev_lesson": "◀ Leçon Précédente", "next_lesson": "Leçon Suivante ▶", "lbl_takeaways": "✨ Points Spirituels Clés :", "lbl_voices": "🎙️ Voix de la Transmission (Extraits Authentiques) :", "lbl_practice_box": "🧘 Protocole Pratique Quotidien :", "btn_send_to_reader": "📖 Lire dans le Panneau ci-dessus", "btn_activate_hz": "🎵 Activer la Vibration", "videos_drawer_summary": "🎬 Parcourir et Filtrer les 392 Vidéos Transcrites par Catégorie ou Mot-Clé", "videos_search_ph": "Rechercher une vidéo (#009), un titre ou un thème...", "videos_all_ch": "Toutes les 24 Leçons", "sec_glossary_kicker": "📚 Encyclopédie Spirituelle & Pratique • 392 Vidéos Référencées", "sec_glossary_heading": "📖 Super Glossaire Encyclopédique A–Z (226 Entrées Explicatives)", "gl_search_ph": "Rechercher un concept ou terme sanskrit (Kriya, Karma, Ajna, Sushumna, Ojas, 528Hz, 963Hz...)", "gl_all_domains": "Tous les 8 Domaines Spirituels", "gl_reset": "Réinitialiser", "gl_all_btn": "Tous", "gl_showing": "Affichage de {n} sur {tot} entrées", "gl_b1": "1. Définition & Essence Centrale :", "gl_b2": "2. Mécanisme Spirituel & Énergétique :", "gl_b3": "3. Application Pratique Quotidienne :", "gl_b4": "4. Extrait Authentique de la Transmission :", "gl_b5": "5. Termes Associés & Vidéos :", "gl_videos_count": "{v} vidéos • {m} occurrences", "modal_close": "✕ Fermer"}, "de-DE": {"nav_lessons": "🕉️ 24 Babaji-Lektionen & 392 Videos", "nav_glossary": "📖 Super-Glossar A–Z (226)", "btn_dl_babaji_pdf": "📥 Babaji E-Book & Glossar (PDF • 128S.)", "btn_open_babaji_gdoc": "🌐 Master Google Doc Babaji ↗", "day_babaji_badge": "🕉️ Direkte Mahavatar-Babaji-Verbindung & Tagespraxis", "day_babaji_lesson_lbl": "Zugehörige Meisterlektion:", "day_open_lesson_btn": "📖 Vollständige Lektion öffnen", "day_watch_vid_btn": "🎬 Originalvideo", "day_raw_doc_btn": "📄 Transkript (Doc)", "day_orig_en_toggle": "Originalzitat auf Englisch (EN) anzeigen", "day_glossary_lbl": "📖 Schlüsselbegriffe aus dem Super-Glossar in dieser Lektion (Tippen für Erklärung):", "or_babaji_title": "🕉️ Lehre von Mahavatar Babaji:", "or_glossary_title": "📖 Schlüsselbegriff im Super-Glossar:", "or_open_glossary_btn": "🔍 Alle 5 Erklärungsblöcke öffnen", "sec_lessons_kicker": "🏔️ Unsterbliche Himalaya-Linie • 392 Transkribierte Videos (130,4 Stunden)", "sec_lessons_heading": "🕉️ 24 Meisterlektionen von Mahavatar Babaji (8 Kategorien)", "filter_all_cats": "Alle 8 Kategorien (24 Lektionen)", "prev_lesson": "◀ Vorherige Lektion", "next_lesson": "Nächste Lektion ▶", "lbl_takeaways": "✨ Spirituelle Kernaussagen:", "lbl_voices": "🎙️ Stimmen der Übertragung (Originalauszüge):", "lbl_practice_box": "🧘 Tägliches Praxisprotokoll:", "btn_send_to_reader": "📖 Im Lesefeld oben öffnen", "btn_activate_hz": "🎵 Frequenz aktivieren", "videos_drawer_summary": "🎬 Alle 392 transkribierten Videos nach Kategorie oder Stichwort filtern", "videos_search_ph": "Video (#009), Titel oder Thema suchen...", "videos_all_ch": "Alle 24 Lektionen", "sec_glossary_kicker": "📚 Spirituelle & Praktische Enzyklopädie • 392 Videos verknüpft", "sec_glossary_heading": "📖 Enzyklopädisches Super-Glossar A–Z (226 Tiefeneinträge)", "gl_search_ph": "Begriff oder Sanskrit-Wort suchen (Kriya, Karma, Ajna, Sushumna, Ojas, 528Hz, 963Hz...)", "gl_all_domains": "Alle 8 Spirituellen Bereiche", "gl_reset": "Filter zurücksetzen", "gl_all_btn": "Alle", "gl_showing": "{n} von {tot} Einträgen", "gl_b1": "1. Definition & Wesenskern:", "gl_b2": "2. Spiritueller & Energetischer Mechanismus:", "gl_b3": "3. Praktische Anwendung im Alltag:", "gl_b4": "4. Authentischer Auszug:", "gl_b5": "5. Verwandte Begriffe & Videos:", "gl_videos_count": "{v} Videos • {m} Nennungen", "modal_close": "✕ Schließen"}, "it-IT": {"nav_lessons": "🕉️ 24 Lezioni Babaji & 392 Video", "nav_glossary": "📖 Super Glossario A–Z (226)", "btn_dl_babaji_pdf": "📥 E-Book & Glossario Babaji (PDF • 128p)", "btn_open_babaji_gdoc": "🌐 Google Doc Master Babaji ↗", "day_babaji_badge": "🕉️ Connessione Diretta Mahavatar Babaji & Pratica della Lezione", "day_babaji_lesson_lbl": "Lezione Magistrale Correlata:", "day_open_lesson_btn": "📖 Apri Lezione Completa", "day_watch_vid_btn": "🎬 Video Originale", "day_raw_doc_btn": "📄 Trascrizione (Doc)", "day_orig_en_toggle": "Mostra citazione originale in inglese (EN)", "day_glossary_lbl": "📖 Concetti Chiave del Super Glossario in Questa Lezione (Tocca per Spiegazione):", "or_babaji_title": "🕉️ Insegnamento di Mahavatar Babaji:", "or_glossary_title": "📖 Concetto Chiave nel Super Glossario:", "or_open_glossary_btn": "🔍 Apri i 5 Blocchi Esplicativi", "sec_lessons_kicker": "🏔️ Lignaggio Immortale dell'Himalaya • 392 Video Trascritti (130,4 Ore)", "sec_lessons_heading": "🕉️ 24 Lezioni Magistrali di Mahavatar Babaji (8 Categorie)", "filter_all_cats": "Tutte le 8 Categorie (24 Lezioni)", "prev_lesson": "◀ Lezione Precedente", "next_lesson": "Lezione Successiva ▶", "lbl_takeaways": "✨ Punti Spirituali Chiave:", "lbl_voices": "🎙️ Voci della Trasmissione (Estratti Reali):", "lbl_practice_box": "🧘 Protocollo Pratico Quotidiano:", "btn_send_to_reader": "📖 Leggi nel Pannello Sopra", "btn_activate_hz": "🎵 Attiva Vibrazione", "videos_drawer_summary": "🎬 Esplora e Filtra Tutti i 392 Video Trascritti per Categoria o Parola Chiave", "videos_search_ph": "Cerca video (#009), titolo o argomento...", "videos_all_ch": "Tutte le 24 Lezioni", "sec_glossary_kicker": "📚 Enciclopedia Spirituale e Pratica • 392 Video Indicizzati", "sec_glossary_heading": "📖 Super Glossario Enciclopedico A–Z (226 Voci Esplicative)", "gl_search_ph": "Cerca concetto o termine sanscrito (Kriya, Karma, Ajna, Sushumna, Ojas, 528Hz, 963Hz...)", "gl_all_domains": "Tutti gli 8 Domini Spirituali", "gl_reset": "Reimposta Filtri", "gl_all_btn": "Tutti", "gl_showing": "Visualizzati {n} di {tot} lemmi", "gl_b1": "1. Definizione ed Essenza Centrale:", "gl_b2": "2. Meccanismo Spirituale ed Energetico:", "gl_b3": "3. Applicazione Pratica Quotidiana:", "gl_b4": "4. Estratto Autentico della Trasmissione:", "gl_b5": "5. Termini Correlati e Video:", "gl_videos_count": "{v} video • {m} occorrenze", "modal_close": "✕ Chiudi"}};
     const UI_CLEAN = {"pt-BR": {"title": "🕉️ O GURU INTERIOR — Biblioteca, Curso & Espiritualidade", "subtitle": "Curso Anual de 365 Dias • Cartas de Cristo (1 a 9 + Adendos Transcritos) • Sri Yukteswar • Yogananda • Budismo • Tao & I Ching", "banner_top_prefix": "✨ Pensamento Diário", "day_word": "Dia", "of_word": "de", "btn_prev_day": "◀ Dia Anterior", "btn_next_day": "Próximo Dia ▶", "btn_dl_single_html": "📦 Baixar 1 Arquivo Único HTML", "btn_dl_wp_plugin": "🔌 Plugin WordPress (.ZIP)", "btn_dl_wp_theme": "🎨 Tema WordPress (.ZIP)", "vib_label": "🎵 Vibração Sonora de Fundo (Propósito):", "lang_label": "🌍 Idioma:", "vib_active_suffix": "Hz Ativo", "vib_off": "🔇 Som Desligado (Silêncio)", "vib_432": "🌿 432 Hz — Paz Interior, Calma & Harmonia Natural", "vib_528": "💚 528 Hz — Cura Celular, Vitalidade & Amor (Prana / Qi)", "vib_639": "🤝 639 Hz — Harmonia nos Relacionamentos & Perdão", "vib_741": "💡 741 Hz — Clareza Mental, Intuição & Limpeza do Ego", "vib_852": "👁️ 852 Hz — Despertar do Olho Espiritual (Kutastha / Flor de Ouro)", "vib_963": "👑 963 Hz — Consciência Crística & Unidade Suprema (Samadhi)", "nav_365": "📅 Curso de 365 Dias", "nav_cartas": "📜 Cartas de Cristo (1 a 9 + Adendos Transcritos)", "nav_reader": "🎙️ Leitor com Áudio Sincronizado (Sua Voz)", "nav_13_titles": "📑 Todos os 13 Capítulos Unificados", "nav_18_sources": "🏛️ As 18 Obras Sagradas", "nav_iching": "☯️ I Ching Avançado & Oráculo", "nav_iching_ext": "🌐 Tabela Completa (El I Chingón) ↗", "sec_iching_heading": "☯️ Tabela Avançada de Correspondências do I Ching · El I Chingón", "btn_open_full_iching": "🌐 Abrir Plataforma Completa de I Ching em Nova Aba ↗", "btn_consult_iching": "Consultar Hexagrama ✨", "btn_toss_coins": "🪙 Tirar Moedas (Sorteio Sincrônico)", "master_ebook_title": "📚 Downloads Principais: E-book Completo + Curso 365 Dias + Cartas de Cristo (PDF)", "master_ebook_desc": "Baixe gratuitamente os livros completos em PDF no idioma escolhido ou estude diretamente abaixo no Plano Guiado de 365 Dias, nas Cartas de Cristo Transcritas e no Leitor Sincronizado com a sua voz.", "btn_dl_master_pdf": "📥 E-book Mestre Unificado (PDF)", "btn_dl_365_pdf": "📅 Plano de Estudo 365 Dias (PDF)", "btn_dl_cartas_pdf": "📜 Cartas de Cristo 1-9 & Adendos (PDF)", "course_badge": "🎓 Jornada Anual de Transformação da Consciência", "sec_365_heading": "📅 Plano de Estudo Guiado — Curso Completo de 365 Dias", "btn_activate_day_hz": "🎵 Ativar Frequência do Dia", "btn_listen_synced": "🎙️ Ouvir Áudio Sincronizado", "btn_dl_day_pdf": "📄 Baixar PDF da Leitura", "lbl_day_reading": "📖 Leitura & Estudo Fundamental do Dia:", "lbl_day_practice": "🧘 Prática Diária Guiada", "lbl_rec_vib": "Vibração Recomendada:", "reader_header": "📖 Leitor Sincronizado Palavra por Palavra", "opt_type_ebook": "📖 Texto Completo do Capítulo", "opt_type_video3m": "🎬 Roteiro de 3 Minutos", "opt_type_short60s": "⚡ Síntese Curta (60s)", "btn_play_sync": "▶️ Ouvir com Texto Sincronizado", "btn_pause_sync": "⏸️ Pausar Leitura Sincronizada", "sec_cartas_heading": "📜 As Cartas de Cristo & Adendos — Material Completo Transcrito (Cartas 1 a 9 + 5 Adendos + PDFs)", "btn_dl_this_letter_pdf": "📄 Baixar PDF Desta Carta", "btn_read_in_panel": "📖 Ler no Painel Acima", "btn_view_pdf_browser": "👁️ Abrir PDF no Navegador", "btn_dl_all_cartas_book": "📚 Baixar Todas as 9 Cartas + Adendos (PDF Único)", "sec_titles_heading": "📑 Todos os 13 Títulos & Capítulos Unificados (Texto Completo + PDF + Áudio Sincronizado)", "lbl_sources_line": "📚 Fontes:", "btn_read_listen": "📖 Ler & Ouvir Sincronizado", "btn_dl_pdf": "📄 Baixar PDF", "btn_dl_mp3": "🎵 Baixar Áudio (.MP3)", "btn_watch_short": "📱 Vídeo Short (.MP4)", "btn_watch_vid": "📺 Vídeo 16:9 (.MP4)", "sec_canon_heading": "🏛️ As 18 Obras & Fontes Sagradas que Compõem Nossa Biblioteca", "sources_cards": [{"h": "1. Swami Sri Yukteswar Giri", "s": "A Ciência Sagrada (Kaivalya Darsanam — 1894)", "p": "Demonstra a unidade essencial entre os Sutras Védicos e os Evangelhos Cristãos, a natureza de Sat-Chit-Ananda, o som sagrado de Pranava (Aum) e a evolução da consciência através dos ciclos astronômicos (Dwapara Yuga)."}, {"h": "2. Paramahansa Yogananda", "s": "Autobiografia de um Iogue (1946), A Ciência da Religião, Afirmações Científicas de Cura & Onde Existe Luz", "p": "A ciência prática da meditação Kriya Yoga, a cura pela Força de Vontade e Energia Cósmica (Prana), a comunhão no Centro Crístico (Kutastha) e os pensamentos diários de iluminação."}, {"h": "3. As Cartas de Cristo e seus Adendos", "s": "Cartas 1 a 9 + 5 Artigos e Adendos Complementares (Transcrição Completa Acima)", "p": "A revelação da Fonte como Consciência Amorosa Universal (Pai-Mãe Vida), a física espiritual da matéria e a superação dos impulsos magnéticos do Ego (adesão e rejeição)."}, {"h": "4. Acervos Audiovisuais da Linhagem", "s": "Eternal Yogi (@eternalyogi88) & Goldene Füsschen (@Goldenefusschen)", "p": "Meditações e ensinamentos da linhagem de Mahavatar Babaji e Yogananda unidos às leituras integrais em português por Gleide Neubaner."}, {"h": "5. Budismo Essencial (4 Obras Clássicas)", "s": "O Dhammapada, Sutra do Coração, Sutra do Diamante, Sutra do Lótus & Bardo Thödol", "p": "Os ensinamentos diretos de Gautama Buda sobre a mente criadora, o vazio luminoso de pura consciência (Śūnyatā), a Natureza Búdica universal e a Clara Luz Imortal."}, {"h": "6. Raízes Védicas e Yoga Clássico (3 Obras)", "s": "O Bhagavad Gita, Yoga Sutras de Patanjali & Upanishads Principais / Vivekachudamani", "p": "A vitória da Alma sobre o Ego na batalha interior, o aquietamento das ondas mentais (Yogas Chitta Vritti Nirodhah) e a Não-Dualidade (Tat Tvam Asi)."}, {"h": "7. Cristianismo Místico e Gnóstico (3 Obras)", "s": "O Evangelho de Tomé, A Vida de Jesus na Índia (Notovitch) & Meister Eckhart", "p": "Os ditos originais de Jesus sobre a Presença Divina imanente em toda a criação, seus anos no Himalaia e a Centelha Divina na alma."}, {"h": "8. Sabedoria Milenar Chinesa do Tao & I Ching (7 Obras)", "s": "Tao Te Ching, Zhuangzi, Liezi, Nei-yeh, Huangdi Neijing, O Segredo da Flor de Ouro & Protocolo I Ching (El I Chingón / Wilhelm)", "p": "O fluxo sem esforço (Wu Wei), o Jejum do Coração (Xinzhai), o cultivo de Jing-Qi-Shen, a técnica de Inverter a Luz (Huiguang) no Olho Espiritual e a matriz binária de 4.096 estados do I Ching."}], "page_title": "O GURU INTERIOR — Biblioteca, Curso & Espiritualidade", "iching_intro": "Explore os 64 hexagramas com seus hexagramas nucleares e arquétipos do Céu Anterior (Fu Xi), ou faça uma pergunta ao Oráculo. Fonte: Tabla Avanzada de Correspondencias del I Ching · El I Chingón & tradução canônica de Richard Wilhelm.", "iching_placeholder": "Digite sua pergunta ao Oráculo do I Ching...", "iching_filter_placeholder": "🔎 Filtrar por número, nome, pinyin ou caractere chinês...", "th_num": "Nº", "th_symbol": "Símbolo", "th_name": "Hexagrama", "th_desc": "Descrição", "th_nuclear": "Nuclear", "th_fuxi": "Céu Anterior", "th_text": "Texto", "iching_counter": "Mostrando {n} de 64 Hexagramas", "iching_toss_label": "Tirada Sincrônica de Moedas (Hexagrama #{n})", "iching_alert": "Por favor, digite sua dúvida para o Oráculo do I Ching.", "or_diag": "✨ Diagnóstico do Oráculo", "or_hex": "Hexagrama", "or_query": "Consulta:", "or_draw": "Tirada do Oráculo", "or_wilhelm": "📖 Texto Canônico de Wilhelm em El I Chingón ↗", "or_present": "🎯 Situação Presente:", "or_nuclear": "🧬 Semente Nuclear Oculta (Vetor Interno):", "or_fuxi": "🌌 Arquétipo do Céu Anterior (Fu Xi):", "or_synth_title": "🕉️ Síntese do Guru Interior:", "or_synth": "A resposta que buscas não está na reação externa, mas no alinhamento da tua consciência. O Hexagrama #{h} ({name}) mostra que a causa oculta em gestação é #{nn} ({nuc}). Não forces os acontecimentos nem te perturbes com aparências passageiras: ancora a tua mente na Consciência Crística presente e permite que o Tao flua desimpedido.", "or_source": "📌 Fonte Oficial & Atribuição Canônica:", "or_wilhelm_trans": "Tradução canônica tradicional de <strong>Richard Wilhelm</strong> (com cotejo ao texto original em alemão).", "or_composition": "☯️ Composição do Hexagrama", "or_upper": "Acima", "or_lower": "Abaixo", "or_guru_title": "📖 O Guru responde à tua pergunta", "or_match_q": "Trechos escolhidos a partir das palavras da tua pergunta.", "or_match_hex": "Trechos escolhidos em sintonia com o hexagrama sorteado.", "or_chapter_word": "Capítulo", "or_read_chapter": "▶ Ler e ouvir o capítulo completo", "or_read_letter": "▶ Ler o texto completo", "or_practice_title": "🌿 Prática sugerida para hoje", "or_share_wa": "📲 Enviar por WhatsApp", "or_share_mail": "✉️ Enviar por E-mail", "or_copy": "📋 Copiar resposta", "or_copied": "Resposta copiada!", "or_mail_subject": "Resposta do Oráculo — O Guru Interior", "course_hex_label": "☯️ Hexagrama do dia", "course_hex_btn": "Consultar no Oráculo", "btn_dl_iching_pdf": "📥 PDF do I Ching (64 hexagramas)", "voice_label": "🎙️ Voz:", "voice_fem": "👩 Feminina (suave)", "voice_masc": "👨 Masculina (suave)", "voice_diego": "🎤 Diego Kasper (voz original)"}, "en-US": {"title": "🕉️ THE INNER GURU — Library, Course & Spirituality", "subtitle": "365-Day Study Plan • The Christ Letters (1 to 9 + Full Transcribed Addenda) • Sri Yukteswar • Yogananda • Buddhism • Tao & I Ching", "banner_top_prefix": "✨ Daily Thought", "day_word": "Day", "of_word": "of", "btn_prev_day": "◀ Previous Day", "btn_next_day": "Next Day ▶", "btn_dl_single_html": "📦 Download Single-File HTML", "btn_dl_wp_plugin": "🔌 WordPress Plugin (.ZIP)", "btn_dl_wp_theme": "🎨 WordPress Theme (.ZIP)", "vib_label": "🎵 Background Sound Vibration (Purpose):", "lang_label": "🌍 Language:", "vib_active_suffix": "Hz Active", "vib_off": "🔇 Sound Off (Silence)", "vib_432": "🌿 432 Hz — Inner Peace, Calm & Natural Harmony", "vib_528": "💚 528 Hz — Cellular Healing, Vitality & Love (Prana / Qi)", "vib_639": "🤝 639 Hz — Relationship Harmony, Compassion & Forgiveness", "vib_741": "💡 741 Hz — Mental Clarity, Intuition & Ego Dissolution", "vib_852": "👁️ 852 Hz — Awakening the Spiritual Eye (Kutastha / Golden Flower)", "vib_963": "👑 963 Hz — Christ Consciousness & Supreme Unity (Samadhi)", "nav_365": "📅 365-Day Study Course", "nav_cartas": "📜 The Christ Letters (1 to 9 + Transcribed Addenda)", "nav_reader": "🎙️ Synchronized Voice Reader (Your Voice)", "nav_13_titles": "📑 All 13 Unified Chapters", "nav_18_sources": "🏛️ The 18 Sacred Works", "nav_iching": "☯️ Advanced I Ching & Oracle", "nav_iching_ext": "🌐 Full Table (El I Chingón) ↗", "sec_iching_heading": "☯️ Advanced Table of Correspondences of the I Ching · El I Chingón", "btn_open_full_iching": "🌐 Open Full I Ching Platform in New Tab ↗", "btn_consult_iching": "Consult Hexagram ✨", "btn_toss_coins": "🪙 Coin Toss (Synchronistic Draw)", "master_ebook_title": "📚 Core Downloads: Master E-Book + 365-Day Study Course + The Christ Letters (PDF)", "master_ebook_desc": "Download the complete books in PDF in your selected language or study directly below using the 365-Day Guided Course, the Complete Transcribed Christ Letters, and the Synchronized Voice Reader.", "btn_dl_master_pdf": "📥 Unified Master E-Book (PDF)", "btn_dl_365_pdf": "📅 365-Day Study Course (PDF)", "btn_dl_cartas_pdf": "📜 Christ's Letters 1-9 & Addenda (PDF)", "course_badge": "🎓 Annual Consciousness Transformation Journey", "sec_365_heading": "📅 365-Day Guided Study Plan — Full Year Course", "btn_activate_day_hz": "🎵 Activate Today's Frequency", "btn_listen_synced": "🎙️ Listen to Synced Audio", "btn_dl_day_pdf": "📄 Download Reading PDF", "lbl_day_reading": "📖 Core Daily Reading & Study:", "lbl_day_practice": "🧘 Guided Daily Practice", "lbl_rec_vib": "Recommended Vibration:", "reader_header": "📖 Word-by-Word Synchronized Reader", "opt_type_ebook": "📖 Complete Chapter Text", "opt_type_video3m": "🎬 3-Minute Video Script", "opt_type_short60s": "⚡ 60-Second Short Synthesis", "btn_play_sync": "▶️ Listen with Synchronized Text", "btn_pause_sync": "⏸️ Pause Synchronized Reading", "sec_cartas_heading": "📜 The Christ Letters & Addenda — Complete Transcribed Material (Letters 1 to 9 + 5 Addenda + PDFs)", "btn_dl_this_letter_pdf": "📄 Download Letter PDF", "btn_read_in_panel": "📖 Read in Synced Panel Above", "btn_view_pdf_browser": "👁️ View PDF in Browser", "btn_dl_all_cartas_book": "📚 Download All 9 Letters + Addenda (Single PDF)", "sec_titles_heading": "📑 All 13 Unified Titles & Chapters (Full Text + Downloadable PDF + Synced Audio)", "lbl_sources_line": "📚 Sources:", "btn_read_listen": "📖 Read & Listen Synced", "btn_dl_pdf": "📄 Download PDF", "btn_dl_mp3": "🎵 Download Audio (.MP3)", "btn_watch_short": "📱 Short Video (.MP4)", "btn_watch_vid": "📺 16:9 Video (.MP4)", "sec_canon_heading": "🏛️ The 18 Sacred Works & Sources Included in Our Library", "sources_cards": [{"h": "1. Swami Sri Yukteswar Giri", "s": "The Holy Science (Kaivalya Darsanam — 1894)", "p": "Demonstrates the essential unity between the Vedic Sutras and the Christian Gospels, the nature of Sat-Chit-Ananda, the sacred sound of Pranava (Aum), and the evolution of consciousness across the astronomical cycles (Dwapara Yuga)."}, {"h": "2. Paramahansa Yogananda", "s": "Autobiography of a Yogi (1946), The Science of Religion, Scientific Healing Affirmations & Where There Is Light", "p": "The practical science of Kriya Yoga meditation, healing through Willpower and Cosmic Energy (Prana), communion at the Christ Center (Kutastha), and daily thoughts of illumination."}, {"h": "3. The Christ Letters & Addenda", "s": "Letters 1 to 9 + 5 Supplementary Articles & Addenda (Complete Transcription Above)", "p": "The revelation of the Source as Universal Loving Consciousness (Father-Mother Life), the spiritual physics of matter, and overcoming the magnetic impulses of the Ego (bonding and rejection)."}, {"h": "4. Lineage Audiovisual Archives", "s": "Eternal Yogi (@eternalyogi88) & Goldene Füsschen (@Goldenefusschen)", "p": "Meditations and teachings from the lineage of Mahavatar Babaji and Yogananda united with complete readings of The Christ Letters by Gleide Neubaner."}, {"h": "5. Essential Buddhism (4 Classic Works)", "s": "The Dhammapada, Heart Sutra, Diamond Sutra, Lotus Sutra & Bardo Thödol", "p": "Gautama Buddha's direct teachings on the creative mind, luminous emptiness of pure consciousness (Śūnyatā), universal Buddha-Nature, and the Immortal Clear Light."}, {"h": "6. Vedic Roots & Classical Yoga (3 Works)", "s": "The Bhagavad Gita, Yoga Sutras of Patanjali & Principal Upanishads / Vivekachudamani", "p": "The victory of the Soul over the Ego in the inner battle, calming the mental waves (Yogas Chitta Vritti Nirodhah), and Non-Duality (Tat Tvam Asi)."}, {"h": "7. Mystical & Gnostic Christianity (3 Works)", "s": "The Gospel of Thomas, The Unknown Life of Jesus in India (Notovitch) & Meister Eckhart", "p": "Original sayings of Jesus on the immanent Divine Presence in all creation, His years in the Himalayas, and the Divine Spark in the soul."}, {"h": "8. Millennial Chinese Wisdom of the Tao & I Ching (7 Works)", "s": "Tao Te Ching, Zhuangzi, Liezi, Nei-yeh, Huangdi Neijing, The Secret of the Golden Flower & I Ching Protocol (El I Chingón / Wilhelm)", "p": "Effortless flow (Wu Wei), Fasting of the Heart (Xinzhai), cultivating Jing-Qi-Shen, Reversing the Light (Huiguang) at the Spiritual Eye, and the 4,096-state binary matrix of the I Ching."}], "page_title": "THE INNER GURU — Library, Course & Spirituality", "iching_intro": "Explore the 64 hexagrams with their nuclear hexagrams and Earlier Heaven (Fu Xi) archetypes, or ask the Oracle a question. Source: Tabla Avanzada de Correspondencias del I Ching · El I Chingón & Richard Wilhelm's canonical translation.", "iching_placeholder": "Type your question for the I Ching Oracle...", "iching_filter_placeholder": "🔎 Filter by number, name, pinyin or Chinese character...", "th_num": "No.", "th_symbol": "Symbol", "th_name": "Hexagram", "th_desc": "Description", "th_nuclear": "Nuclear", "th_fuxi": "Earlier Heaven", "th_text": "Text", "iching_counter": "Showing {n} of 64 Hexagrams", "iching_toss_label": "Synchronistic Coin Toss (Hexagram #{n})", "iching_alert": "Please type your question for the I Ching Oracle.", "or_diag": "✨ Oracle Diagnosis", "or_hex": "Hexagram", "or_query": "Question:", "or_draw": "Oracle Draw", "or_wilhelm": "📖 Wilhelm's Canonical Text on El I Chingón ↗", "or_present": "🎯 Present Situation:", "or_nuclear": "🧬 Hidden Nuclear Seed (Inner Vector):", "or_fuxi": "🌌 Earlier Heaven Archetype (Fu Xi):", "or_synth_title": "🕉️ Synthesis of the Inner Guru:", "or_synth": "The answer you seek is not in outer reaction, but in the alignment of your consciousness. Hexagram #{h} ({name}) shows that the hidden cause in gestation is #{nn} ({nuc}). Do not force events or let passing appearances disturb you: anchor your mind in the present Christ Consciousness and allow the Tao to flow unhindered.", "or_source": "📌 Official Source & Canonical Attribution:", "or_wilhelm_trans": "Traditional canonical translation by <strong>Richard Wilhelm</strong> (checked against the original German text).", "or_composition": "☯️ Composition of the Hexagram", "or_upper": "Above", "or_lower": "Below", "or_guru_title": "📖 The Guru answers your question", "or_match_q": "Passages chosen from the words of your question.", "or_match_hex": "Passages chosen in tune with the hexagram drawn.", "or_chapter_word": "Chapter", "or_read_chapter": "▶ Read and listen to the full chapter", "or_read_letter": "▶ Read the full text", "or_practice_title": "🌿 Suggested practice for today", "or_share_wa": "📲 Send via WhatsApp", "or_share_mail": "✉️ Send by E-mail", "or_copy": "📋 Copy answer", "or_copied": "Answer copied!", "or_mail_subject": "Oracle Answer — The Inner Guru", "course_hex_label": "☯️ Hexagram of the day", "course_hex_btn": "Consult the Oracle", "btn_dl_iching_pdf": "📥 I Ching PDF (64 hexagrams)", "voice_label": "🎙️ Voice:", "voice_fem": "👩 Female (soft)", "voice_masc": "👨 Male (soft)", "voice_diego": "🎤 Diego Kasper (original voice)"}, "es-ES": {"title": "🕉️ EL GURÚ INTERIOR — Biblioteca, Curso y Espiritualidad", "subtitle": "Plan Anual de 365 Días • Las Cartas de Cristo (1 a 9 + Adendos Transcritos) • Sri Yukteswar • Yogananda • Budismo • Tao e I Ching", "banner_top_prefix": "✨ Pensamiento Diario", "day_word": "Día", "of_word": "de", "btn_prev_day": "◀ Día Anterior", "btn_next_day": "Siguiente Día ▶", "btn_dl_single_html": "📦 Descargar 1 Archivo Único HTML", "btn_dl_wp_plugin": "🔌 Plugin WordPress (.ZIP)", "btn_dl_wp_theme": "🎨 Tema WordPress (.ZIP)", "vib_label": "🎵 Vibración Sonora de Fondo (Propósito):", "lang_label": "🌍 Idioma:", "vib_active_suffix": "Hz Activo", "vib_off": "🔇 Sonido Apagado (Silencio)", "vib_432": "🌿 432 Hz — Paz Interior, Calma y Armonía Natural", "vib_528": "💚 528 Hz — Sanación Celular, Vitalidad y Amor (Prana / Qi)", "vib_639": "🤝 639 Hz — Armonía en las Relaciones y Perdón", "vib_741": "💡 741 Hz — Claridad Mental, Intuición y Disolución del Ego", "vib_852": "👁️ 852 Hz — Despertar del Ojo Espiritual (Kutastha / Flor de Oro)", "vib_963": "👑 963 Hz — Conciencia Crística y Unidad Suprema (Samadhi)", "nav_365": "📅 Curso de 365 Días", "nav_cartas": "📜 Cartas de Cristo (1 a 9 + Adendos Transcritos)", "nav_reader": "🎙️ Lector con Audio Sincronizado (Tu Voz)", "nav_13_titles": "📑 Los 13 Capítulos Unificados", "nav_18_sources": "🏛️ Las 18 Obras Sagradas", "nav_iching": "☯️ I Ching Avanzado & Oráculo", "nav_iching_ext": "🌐 Tabla Completa (El I Chingón) ↗", "sec_iching_heading": "☯️ Tabla Avanzada de Correspondencias del I Ching · El I Chingón", "btn_open_full_iching": "🌐 Abrir Plataforma Completa de I Ching en Nueva Pestaña ↗", "btn_consult_iching": "Consultar Hexagrama ✨", "btn_toss_coins": "🪙 Tirar Monedas (Sorteo Sincrónico)", "master_ebook_title": "📚 Descargas Principales: E-book Completo + Curso 365 Días + Cartas de Cristo (PDF)", "master_ebook_desc": "Descarga gratuitamente los libros completos en PDF en el idioma elegido o estudia directamente abajo en el Plan Guiado de 365 Días, en las Cartas de Cristo Transcritas y en el Lector Sincronizado con tu voz.", "btn_dl_master_pdf": "📥 E-book Maestro Unificado (PDF)", "btn_dl_365_pdf": "📅 Plan de Estudio 365 Días (PDF)", "btn_dl_cartas_pdf": "📜 Cartas de Cristo 1-9 y Adendos (PDF)", "course_badge": "🎓 Jornada Anual de Transformación de la Conciencia", "sec_365_heading": "📅 Plan de Estudio Guiado — Curso Completo de 365 Días", "btn_activate_day_hz": "🎵 Activar Frecuencia del Día", "btn_listen_synced": "🎙️ Escuchar Audio Sincronizado", "btn_dl_day_pdf": "📄 Descargar PDF de la Lectura", "lbl_day_reading": "📖 Lectura y Estudio Fundamental del Día:", "lbl_day_practice": "🧘 Práctica Diaria Guiada", "lbl_rec_vib": "Vibración Recomendada:", "reader_header": "📖 Lector Sincronizado Palabra por Palabra", "opt_type_ebook": "📖 Texto Completo del Capítulo", "opt_type_video3m": "🎬 Guion de Video (3 Minutos)", "opt_type_short60s": "⚡ Síntesis Corta (60s)", "btn_play_sync": "▶️ Escuchar con Texto Sincronizado", "btn_pause_sync": "⏸️ Pausar Lectura Sincronizada", "sec_cartas_heading": "📜 Las Cartas de Cristo y Adendos — Material Completo Transcrito (Cartas 1 a 9 + 5 Adendos + PDFs)", "btn_dl_this_letter_pdf": "📄 Descargar PDF de Esta Carta", "btn_read_in_panel": "📖 Leer en el Panel Superior", "btn_view_pdf_browser": "👁️ Abrir PDF en el Navegador", "btn_dl_all_cartas_book": "📚 Descargar Todas las 9 Cartas + Adendos (PDF Único)", "sec_titles_heading": "📑 Los 13 Títulos y Capítulos Unificados (Texto Completo + PDF Descargable + Audio Sincronizado)", "lbl_sources_line": "📚 Fuentes:", "btn_read_listen": "📖 Leer y Escuchar Sincronizado", "btn_dl_pdf": "📄 Descargar PDF", "btn_dl_mp3": "🎵 Descargar Audio (.MP3)", "btn_watch_short": "📱 Video Short (.MP4)", "btn_watch_vid": "📺 Video 16:9 (.MP4)", "sec_canon_heading": "🏛️ Las 18 Obras y Fuentes Sagradas de Nuestra Biblioteca", "sources_cards": [{"h": "1. Swami Sri Yukteswar Giri", "s": "La Ciencia Sagrada (Kaivalya Darsanam — 1894)", "p": "Demuestra la unidad esencial entre los Sutras Védicos y los Evangelios Cristianos, la naturaleza de Sat-Chit-Ananda, el sonido sagrado de Pranava (Aum) y la evolución de la conciencia a través de los ciclos astronómicos (Dwapara Yuga)."}, {"h": "2. Paramahansa Yogananda", "s": "Autobiografía de un Yogui (1946), La Ciencia de la Religión, Afirmaciones Científicas de Curación y Donde Existe la Luz", "p": "La ciencia práctica de la meditación Kriya Yoga, la sanación por la Fuerza de Voluntad y la Energía Cósmica (Prana), la comunión en el Centro Crístico (Kutastha) y los pensamientos diarios de iluminación."}, {"h": "3. Las Cartas de Cristo y sus Adendos", "s": "Cartas 1 a 9 + 5 Artículos y Adendos Complementarios (Transcripción Completa Arriba)", "p": "La revelación de la Fuente como Conciencia Amorosa Universal (Padre-Madre Vida), la física espiritual de la materia y la superación de los impulsos magnéticos del Ego (adhesión y rechazo)."}, {"h": "4. Archivos Audiovisuales del Linaje", "s": "Eternal Yogi (@eternalyogi88) y Goldene Füsschen (@Goldenefusschen)", "p": "Meditaciones y enseñanzas del linaje de Mahavatar Babaji y Yogananda unidas a las lecturas integrales de las Cartas de Cristo por Gleide Neubaner."}, {"h": "5. Budismo Esencial (4 Obras Clásicas)", "s": "El Dhammapada, Sutra del Corazón, Sutra del Diamante, Sutra del Loto y Bardo Thödol", "p": "Las enseñanzas directas de Gautama Buda sobre la mente creadora, el vacío luminoso de pura conciencia (Śūnyatā), la Naturaleza Búdica universal y la Clara Luz Inmortal."}, {"h": "6. Raíces Védicas y Yoga Clásico (3 Obras)", "s": "El Bhagavad Gita, Yoga Sutras de Patanjali y Upanishads Principales / Vivekachudamani", "p": "La victoria del Alma sobre el Ego en la batalla interior, el aquietamiento de las ondas mentales (Yogas Chitta Vritti Nirodhah) y la No-Dualidad (Tat Tvam Asi)."}, {"h": "7. Cristianismo Místico y Gnóstico (3 Obras)", "s": "El Evangelio de Tomás, La Vida de Jesús en la India (Notovitch) y Meister Eckhart", "p": "Los dichos originales de Jesús sobre la Presencia Divina inmanente en toda la creación, sus años en el Himalaya y la Chispa Divina en el alma."}, {"h": "8. Sabiduría Milenaria China del Tao e I Ching (7 Obras)", "s": "Tao Te Ching, Zhuangzi, Liezi, Nei-yeh, Huangdi Neijing, El Secreto de la Flor de Oro y Protocolo I Ching (El I Chingón / Wilhelm)", "p": "El flujo sin esfuerzo (Wu Wei), el Ayuno del Corazón (Xinzhai), el cultivo de Jing-Qi-Shen, la técnica de Invertir la Luz (Huiguang) en el Ojo Espiritual y la matriz binaria de 4,096 estados del I Ching."}], "page_title": "EL GURÚ INTERIOR — Biblioteca, Curso y Espiritualidad", "iching_intro": "Explora los 64 hexagramas con sus hexagramas nucleares y arquetipos del Cielo Anterior (Fu Xi), o haz una pregunta al Oráculo. Fuente: Tabla Avanzada de Correspondencias del I Ching · El I Chingón y traducción canónica de Richard Wilhelm.", "iching_placeholder": "Escribe tu pregunta al Oráculo del I Ching...", "iching_filter_placeholder": "🔎 Filtrar por número, nombre, pinyin o carácter chino...", "th_num": "Nº", "th_symbol": "Símbolo", "th_name": "Hexagrama", "th_desc": "Descripción", "th_nuclear": "Nuclear", "th_fuxi": "Cielo Anterior", "th_text": "Texto", "iching_counter": "Mostrando {n} de 64 Hexagramas", "iching_toss_label": "Tirada Sincrónica de Monedas (Hexagrama #{n})", "iching_alert": "Por favor, escribe tu pregunta para el Oráculo del I Ching.", "or_diag": "✨ Diagnóstico del Oráculo", "or_hex": "Hexagrama", "or_query": "Consulta:", "or_draw": "Tirada del Oráculo", "or_wilhelm": "📖 Texto Canónico de Wilhelm en El I Chingón ↗", "or_present": "🎯 Situación Presente:", "or_nuclear": "🧬 Semilla Nuclear Oculta (Vector Interno):", "or_fuxi": "🌌 Arquetipo del Cielo Anterior (Fu Xi):", "or_synth_title": "🕉️ Síntesis del Gurú Interior:", "or_synth": "La respuesta que buscas no está en la reacción externa, sino en la alineación de tu consciencia. El Hexagrama #{h} ({name}) muestra que la causa oculta en gestación es #{nn} ({nuc}). No fuerces los acontecimientos ni te perturbes con apariencias pasajeras: ancla tu mente en la Consciencia Crística presente y permite que el Tao fluya sin obstáculos.", "or_source": "📌 Fuente Oficial y Atribución Canónica:", "or_wilhelm_trans": "Traducción canónica tradicional de <strong>Richard Wilhelm</strong> (cotejada con el texto original en alemán).", "or_composition": "☯️ Composición del Hexagrama", "or_upper": "Arriba", "or_lower": "Abajo", "or_guru_title": "📖 El Gurú responde a tu pregunta", "or_match_q": "Pasajes elegidos a partir de las palabras de tu pregunta.", "or_match_hex": "Pasajes elegidos en sintonía con el hexagrama obtenido.", "or_chapter_word": "Capítulo", "or_read_chapter": "▶ Leer y escuchar el capítulo completo", "or_read_letter": "▶ Leer el texto completo", "or_practice_title": "🌿 Práctica sugerida para hoy", "or_share_wa": "📲 Enviar por WhatsApp", "or_share_mail": "✉️ Enviar por correo", "or_copy": "📋 Copiar respuesta", "or_copied": "¡Respuesta copiada!", "or_mail_subject": "Respuesta del Oráculo — El Gurú Interior", "course_hex_label": "☯️ Hexagrama del día", "course_hex_btn": "Consultar en el Oráculo", "btn_dl_iching_pdf": "📥 PDF del I Ching (64 hexagramas)", "voice_label": "🎙️ Voz:", "voice_fem": "👩 Femenina (suave)", "voice_masc": "👨 Masculina (suave)", "voice_diego": "🎤 Diego Kasper (voz original)"}, "fr-FR": {"title": "🕉️ LE GOUROU INTÉRIEUR — Bibliothèque, Cours & Spiritualité", "subtitle": "Plan d'Étude de 365 Jours • Les Lettres du Christ (1 à 9 + Addenda Transcrits) • Sri Yukteswar • Yogananda • Bouddhisme • Tao & I Ching", "banner_top_prefix": "✨ Pensée du Jour", "day_word": "Jour", "of_word": "sur", "btn_prev_day": "◀ Jour Précédent", "btn_next_day": "Jour Suivant ▶", "btn_dl_single_html": "📦 Télécharger 1 Fichier Unique HTML", "btn_dl_wp_plugin": "🔌 Plugin WordPress (.ZIP)", "btn_dl_wp_theme": "🎨 Thème WordPress (.ZIP)", "vib_label": "🎵 Vibration Sonore de Fond (Objectif) :", "lang_label": "🌍 Langue :", "vib_active_suffix": "Hz Actif", "vib_off": "🔇 Son Désactivé (Silence)", "vib_432": "🌿 432 Hz — Paix Intérieure, Calme & Harmonie Naturelle", "vib_528": "💚 528 Hz — Guérison Cellulaire, Vitalité & Amour (Prana / Qi)", "vib_639": "🤝 639 Hz — Harmonie Relationnelle & Pardon", "vib_741": "💡 741 Hz — Clarté Mentale, Intuition & Dissolution de l'Ego", "vib_852": "👁️ 852 Hz — Éveil de l'Œil Spirituel (Kutastha / Fleur d'Or)", "vib_963": "👑 963 Hz — Conscience Christique & Unité Suprême (Samadhi)", "nav_365": "📅 Cours de 365 Jours", "nav_cartas": "📜 Lettres du Christ (1 à 9 + Addenda Transcrits)", "nav_reader": "🎙️ Lecteur Audio Synchronisé (Votre Voix)", "nav_13_titles": "📑 Les 13 Chapitres Unifiés", "nav_18_sources": "🏛️ Les 18 Œuvres Sacrées", "nav_iching": "☯️ Yi King Avancé & Oracle", "nav_iching_ext": "🌐 Table Complète (El I Chingón) ↗", "sec_iching_heading": "☯️ Table Avancée des Correspondances du Yi King · El I Chingón", "btn_open_full_iching": "🌐 Ouvrir la Plateforme Complète du Yi King ↗", "btn_consult_iching": "Consulter l'Hexagramme ✨", "btn_toss_coins": "🪙 Tirage des Pièces", "master_ebook_title": "📚 Téléchargements Principaux : E-book Maître + Cours 365 Jours + Lettres du Christ (PDF)", "master_ebook_desc": "Téléchargez gratuitement les livres complets en PDF dans la langue choisie ou étudiez directement ci-dessous grâce au Plan Guidé de 365 Jours, aux Lettres du Christ Transcrites et au Lecteur Synchronisé avec votre voix.", "btn_dl_master_pdf": "📥 E-book Maître Unifié (PDF)", "btn_dl_365_pdf": "📅 Plan d'Étude 365 Jours (PDF)", "btn_dl_cartas_pdf": "📜 Lettres du Christ 1-9 & Addenda (PDF)", "course_badge": "🎓 Parcours Annuel de Transformation de la Conscience", "sec_365_heading": "📅 Plan d'Étude Guidé — Cours Complet de 365 Jours", "btn_activate_day_hz": "🎵 Activer la Fréquence du Jour", "btn_listen_synced": "🎙️ Écouter l'Audio Synchronisé", "btn_dl_day_pdf": "📄 Télécharger le PDF de Lecture", "lbl_day_reading": "📖 Lecture et Étude Fondamentale du Jour :", "lbl_day_practice": "🧘 Pratique Quotidienne Guidée", "lbl_rec_vib": "Vibration Recommandée :", "reader_header": "📖 Lecteur Synchronisé Mot à Mot", "opt_type_ebook": "📖 Texte Complet du Chapitre", "opt_type_video3m": "🎬 Script Vidéo (3 Minutes)", "opt_type_short60s": "⚡ Synthèse Courte (60s)", "btn_play_sync": "▶️ Écouter avec Texte Synchronisé", "btn_pause_sync": "⏸️ Pause Lecture Synchronisée", "sec_cartas_heading": "📜 Les Lettres du Christ & Addenda — Texte Intégral Transcrit (Lettres 1 à 9 + 5 Addenda + PDF)", "btn_dl_this_letter_pdf": "📄 Télécharger le PDF de Cette Lettre", "btn_read_in_panel": "📖 Lire dans le Panneau Ci-dessus", "btn_view_pdf_browser": "👁️ Ouvrir le PDF dans le Navigateur", "btn_dl_all_cartas_book": "📚 Télécharger les 9 Lettres + Addenda (PDF Unique)", "sec_titles_heading": "📑 Les 13 Titres & Chapitres Unifiés (Texte Intégral + PDF + Audio Synchronisé)", "lbl_sources_line": "📚 Sources :", "btn_read_listen": "📖 Lire & Écouter Synchronisé", "btn_dl_pdf": "📄 Télécharger le PDF", "btn_dl_mp3": "🎵 Télécharger l'Audio (.MP3)", "btn_watch_short": "📱 Vidéo Short (.MP4)", "btn_watch_vid": "📺 Vidéo 16:9 (.MP4)", "sec_canon_heading": "🏛️ Les 18 Œuvres & Sources Sacrées de Notre Bibliothèque", "sources_cards": [{"h": "1. Swami Sri Yukteswar Giri", "s": "La Science Sacrée (Kaivalya Darsanam — 1894)", "p": "Démontre l'unité essentielle entre les Sutras Védiques et les Évangiles Chrétiens, la nature de Sat-Chit-Ananda, le son sacré de Pranava (Aum) et l'évolution de la conscience à travers les cycles astronomiques (Dwapara Yuga)."}, {"h": "2. Paramahansa Yogananda", "s": "Autobiographie d'un Yogi (1946), La Science de la Religion, Affirmations Scientifiques de Guérison & Là où est la Lumière", "p": "La science pratique de la méditation Kriya Yoga, la guérison par la Volonté et l'Énergie Cosmique (Prana), la communion au Centre Christique (Kutastha) et les pensées quotidiennes d'illumination."}, {"h": "3. Les Lettres du Christ et leurs Addenda", "s": "Lettres 1 à 9 + 5 Articles et Addenda Complémentaires (Transcription Intégrale Ci-dessus)", "p": "La révélation de la Source en tant que Conscience Amoureuse Universelle (Père-Mère Vie), la physique spirituelle de la matière et le dépassement des impulsions magnétiques de l'Ego (attachement et rejet)."}, {"h": "4. Archives Audiovisuelles de la Lignée", "s": "Eternal Yogi (@eternalyogi88) & Goldene Füsschen (@Goldenefusschen)", "p": "Méditations et enseignements de la lignée de Mahavatar Babaji et Yogananda unis aux lectures intégrales des Lettres du Christ par Gleide Neubaner."}, {"h": "5. Bouddhisme Essentiel (4 Œuvres Classiques)", "s": "Le Dhammapada, Sutra du Cœur, Sutra du Diamant, Sutra du Lotus & Bardo Thödol", "p": "Les enseignements directs de Gautama Bouddha sur l'esprit créateur, la vacuité lumineuse de pure conscience (Śūnyatā), la Nature de Bouddha universelle et la Claire Lumière Immortelle."}, {"h": "6. Racines Védiques & Yoga Classique (3 Œuvres)", "s": "La Bhagavad Gita, Yoga Sutras de Patanjali & Upanishads Principales / Vivekachudamani", "p": "La victoire de l'Âme sur l'Ego dans la bataille intérieure, l'apaisement des ondes mentales (Yogas Chitta Vritti Nirodhah) et la Non-Dualité (Tat Tvam Asi)."}, {"h": "7. Christianisme Mystique & Gnostique (3 Œuvres)", "s": "L'Évangile de Thomas, La Vie de Jésus en Inde (Notovitch) & Maître Eckhart", "p": "Les paroles originales de Jésus sur la Présence Divine immanente dans toute la création, ses années dans l'Himalaya et l'Étincelle Divine dans l'âme."}, {"h": "8. Sagesse Millénaire Chinoise du Tao & I Ching (7 Œuvres)", "s": "Tao Te Ching, Zhuangzi, Liezi, Nei-yeh, Huangdi Neijing, Le Secret de la Fleur d'Or & Protocole I Ching (El I Chingón / Wilhelm)", "p": "Le flux sans effort (Wu Wei), le Jeûne du Cœur (Xinzhai), la culture de Jing-Qi-Shen, la technique d'Inverser la Lumière (Huiguang) dans l'Œil Spirituel et la matrice binaire de 4 096 états du I Ching."}], "page_title": "LE GOUROU INTÉRIEUR — Bibliothèque, Cours & Spiritualité", "iching_intro": "Explorez les 64 hexagrammes avec leurs hexagrammes nucléaires et les archétypes du Ciel Antérieur (Fu Xi), ou posez une question à l'Oracle. Source : Tabla Avanzada de Correspondencias del I Ching · El I Chingón & traduction canonique de Richard Wilhelm.", "iching_placeholder": "Écrivez votre question à l'Oracle du Yi King...", "iching_filter_placeholder": "🔎 Filtrer par numéro, nom, pinyin ou caractère chinois...", "th_num": "N°", "th_symbol": "Symbole", "th_name": "Hexagramme", "th_desc": "Description", "th_nuclear": "Nucléaire", "th_fuxi": "Ciel Antérieur", "th_text": "Texte", "iching_counter": "{n} hexagrammes affichés sur 64", "iching_toss_label": "Tirage Synchronique des Pièces (Hexagramme #{n})", "iching_alert": "Veuillez écrire votre question pour l'Oracle du Yi King.", "or_diag": "✨ Diagnostic de l'Oracle", "or_hex": "Hexagramme", "or_query": "Question :", "or_draw": "Tirage de l'Oracle", "or_wilhelm": "📖 Texte Canonique de Wilhelm sur El I Chingón ↗", "or_present": "🎯 Situation Présente :", "or_nuclear": "🧬 Graine Nucléaire Cachée (Vecteur Intérieur) :", "or_fuxi": "🌌 Archétype du Ciel Antérieur (Fu Xi) :", "or_synth_title": "🕉️ Synthèse du Gourou Intérieur :", "or_synth": "La réponse que tu cherches n'est pas dans la réaction extérieure, mais dans l'alignement de ta conscience. L'Hexagramme #{h} ({name}) montre que la cause cachée en gestation est #{nn} ({nuc}). Ne force pas les événements et ne te laisse pas troubler par les apparences passagères : ancre ton mental dans la Conscience Christique présente et laisse le Tao couler sans entrave.", "or_source": "📌 Source Officielle & Attribution Canonique :", "or_wilhelm_trans": "Traduction canonique traditionnelle de <strong>Richard Wilhelm</strong> (vérifiée sur le texte original allemand).", "or_composition": "☯️ Composition de l'hexagramme", "or_upper": "En haut", "or_lower": "En bas", "or_guru_title": "📖 Le Gourou répond à votre question", "or_match_q": "Passages choisis à partir des mots de votre question.", "or_match_hex": "Passages choisis en harmonie avec l'hexagramme tiré.", "or_chapter_word": "Chapitre", "or_read_chapter": "▶ Lire et écouter le chapitre complet", "or_read_letter": "▶ Lire le texte complet", "or_practice_title": "🌿 Pratique suggérée pour aujourd'hui", "or_share_wa": "📲 Envoyer par WhatsApp", "or_share_mail": "✉️ Envoyer par e-mail", "or_copy": "📋 Copier la réponse", "or_copied": "Réponse copiée !", "or_mail_subject": "Réponse de l'Oracle — Le Gourou Intérieur", "course_hex_label": "☯️ Hexagramme du jour", "course_hex_btn": "Consulter l'Oracle", "btn_dl_iching_pdf": "📥 PDF du Yi King (64 hexagrammes)", "voice_label": "🎙️ Voix :", "voice_fem": "👩 Féminine (douce)", "voice_masc": "👨 Masculine (douce)", "voice_diego": "🎤 Diego Kasper (voix originale)"}, "de-DE": {"title": "🕉️ DER INNERE GURU — Bibliothek, Kurs & Spiritualität", "subtitle": "365-Tage-Studienplan • Die Christusbriefe (1 bis 9 + Transkribierte Anhänge) • Sri Yukteswar • Yogananda • Buddhismus • Tao & I Ging", "banner_top_prefix": "✨ Tagesgedanke", "day_word": "Tag", "of_word": "von", "btn_prev_day": "◀ Vorheriger Tag", "btn_next_day": "Nächster Tag ▶", "btn_dl_single_html": "📦 1 Einzeldatei HTML herunterladen", "btn_dl_wp_plugin": "🔌 WordPress-Plugin (.ZIP)", "btn_dl_wp_theme": "🎨 WordPress-Theme (.ZIP)", "vib_label": "🎵 Hintergrund-Klangschwingung (Zweck):", "lang_label": "🌍 Sprache:", "vib_active_suffix": "Hz Aktiv", "vib_off": "🔇 Ton Aus (Stille)", "vib_432": "🌿 432 Hz — Innerer Frieden, Ruhe & Natürliche Harmonie", "vib_528": "💚 528 Hz — Zellheilung, Vitalität & Liebe (Prana / Qi)", "vib_639": "🤝 639 Hz — Beziehungsharmonie & Vergebung", "vib_741": "💡 741 Hz — Geistige Klarheit, Intuition & Ego-Auflösung", "vib_852": "👁️ 852 Hz — Erwachen des Geistigen Auges (Kutastha / Goldene Blüte)", "vib_963": "👑 963 Hz — Christusbewusstsein & Höchste Einheit (Samadhi)", "nav_365": "📅 365-Tage-Studienkurs", "nav_cartas": "📜 Christusbriefe (1 bis 9 + Transkribierte Anhänge)", "nav_reader": "🎙️ Synchronisierter Sprachleser (Deine Stimme)", "nav_13_titles": "📑 Alle 13 Vereinten Kapitel", "nav_18_sources": "🏛️ Die 18 Heiligen Werke", "nav_iching": "☯️ Erweitertes I Ging & Orakel", "nav_iching_ext": "🌐 Vollständige Tabelle (El I Chingón) ↗", "sec_iching_heading": "☯️ Erweiterte Entsprechungstabelle des I Ging · El I Chingón", "btn_open_full_iching": "🌐 Vollständige I Ging Plattform im neuen Tab öffnen ↗", "btn_consult_iching": "Hexagramm befragen ✨", "btn_toss_coins": "🪙 Münzen werfen", "master_ebook_title": "📚 Haupt-Downloads: Master-E-Book + 365-Tage-Kurs + Christusbriefe (PDF)", "master_ebook_desc": "Lade die vollständigen Bücher kostenlos als PDF in der gewählten Sprache herunter oder studiere direkt unten im Geführten 365-Tage-Plan, den Transkribierten Christusbriefen und dem Synchronisierten Sprachleser.", "btn_dl_master_pdf": "📥 Vereintes Master-E-Book (PDF)", "btn_dl_365_pdf": "📅 365-Tage-Studienplan (PDF)", "btn_dl_cartas_pdf": "📜 Christusbriefe 1-9 & Anhänge (PDF)", "course_badge": "🎓 Jährliche Reise der Bewusstseinswandlung", "sec_365_heading": "📅 Geführter Studienplan — Vollständiger 365-Tage-Kurs", "btn_activate_day_hz": "🎵 Tagesfrequenz aktivieren", "btn_listen_synced": "🎙️ Synchronisiertes Audio hören", "btn_dl_day_pdf": "📄 Lese-PDF herunterladen", "lbl_day_reading": "📖 Grundlegende Tageslektüre & Studium:", "lbl_day_practice": "🧘 Geführte Tagespraxis", "lbl_rec_vib": "Empfohlene Schwingung:", "reader_header": "📖 Wort-für-Wort Synchronisierter Leser", "opt_type_ebook": "📖 Vollständiger Kapiteltext", "opt_type_video3m": "🎬 3-Minuten-Videoskript", "opt_type_short60s": "⚡ 60-Sekunden-Kurzsynthese", "btn_play_sync": "▶️ Mit Synchronisiertem Text hören", "btn_pause_sync": "⏸️ Synchronisiertes Lesen pausieren", "sec_cartas_heading": "📜 Die Christusbriefe & Anhänge — Vollständiges Transkribiertes Material (Briefe 1 bis 9 + 5 Anhänge + PDFs)", "btn_dl_this_letter_pdf": "📄 PDF dieses Briefes herunterladen", "btn_read_in_panel": "📖 Im Lesefeld oben öffnen", "btn_view_pdf_browser": "👁️ PDF im Browser öffnen", "btn_dl_all_cartas_book": "📚 Alle 9 Briefe + Anhänge herunterladen (Einzel-PDF)", "sec_titles_heading": "📑 Alle 13 Vereinten Titel & Kapitel (Volltext + PDF-Download + Synchronisiertes Audio)", "lbl_sources_line": "📚 Quellen:", "btn_read_listen": "📖 Lesen & Synchron hören", "btn_dl_pdf": "📄 PDF herunterladen", "btn_dl_mp3": "🎵 Audio herunterladen (.MP3)", "btn_watch_short": "📱 Short-Video (.MP4)", "btn_watch_vid": "📺 16:9-Video (.MP4)", "sec_canon_heading": "🏛️ Die 18 Heiligen Werke & Quellen Unserer Bibliothek", "sources_cards": [{"h": "1. Swami Sri Yukteswar Giri", "s": "Die Heilige Wissenschaft (Kaivalya Darsanam — 1894)", "p": "Beweist die wesentliche Einheit zwischen den Vedischen Sutras und den Christlichen Evangelien, die Natur von Sat-Chit-Ananda, den heiligen Klang Pranava (Aum) und die Bewusstseinsevolution durch die astronomischen Zyklen (Dwapara Yuga)."}, {"h": "2. Paramahansa Yogananda", "s": "Autobiographie eines Yogi (1946), Die Wissenschaft der Religion, Wissenschaftliche Heilaffirmationen & Wo Licht ist", "p": "Die praktische Wissenschaft der Kriya-Yoga-Meditation, Heilung durch Willenskraft und Kosmische Energie (Prana), Kommunion im Christuszentrum (Kutastha) und tägliche Gedanken der Erleuchtung."}, {"h": "3. Die Christusbriefe und ihre Anhänge", "s": "Briefe 1 bis 9 + 5 Ergänzende Artikel & Anhänge (Vollständige Transkription oben)", "p": "Die Offenbarung der Quelle als Universelles Liebendes Bewusstsein (Vater-Mutter-Leben), die spirituelle Physik der Materie und die Überwindung der magnetischen Ego-Impulse (Anhaftung und Ablehnung)."}, {"h": "4. Audiovisuelle Archive der Linie", "s": "Eternal Yogi (@eternalyogi88) & Goldene Füsschen (@Goldenefusschen)", "p": "Meditationen und Lehren aus der Linie von Mahavatar Babaji und Yogananda vereint mit den vollständigen Lesungen der Christusbriefe durch Gleide Neubaner."}, {"h": "5. Essentieller Buddhismus (4 Klassische Werke)", "s": "Das Dhammapada, Herz-Sutra, Diamant-Sutra, Lotos-Sutra & Bardo Thödol", "p": "Gautama Buddhas direkte Lehren über den schöpferischen Geist, die leuchtende Leerheit reinen Bewusstseins (Śūnyatā), die universelle Buddha-Natur und das Unsterbliche Klare Licht."}, {"h": "6. Vedische Wurzeln & Klassischer Yoga (3 Werke)", "s": "Die Bhagavad Gita, Yoga Sutras von Patanjali & Haupt-Upanishaden / Vivekachudamani", "p": "Der Sieg der Seele über das Ego in der inneren Schlacht, das Beruhigen der Gedankenwellen (Yogas Chitta Vritti Nirodhah) und die Nicht-Dualität (Tat Tvam Asi)."}, {"h": "7. Mystisches & Gnostisches Christentum (3 Werke)", "s": "Das Thomasevangelium, Das Unbekannte Leben Jesu in Indien (Notovitch) & Meister Eckhart", "p": "Ursprüngliche Worte Jesu über die immanente Göttliche Gegenwart in der gesamten Schöpfung, seine Jahre im Himalaya und den Göttlichen Seelenfunken."}, {"h": "8. Jahrtausendealte Chinesische Weisheit des Tao & I Ging (7 Werke)", "s": "Tao Te Ching, Zhuangzi, Liezi, Nei-yeh, Huangdi Neijing, Das Geheimnis der Goldenen Blüte & I-Ging-Protokoll (El I Chingón / Wilhelm)", "p": "Müheloses Fließen (Wu Wei), Fasten des Herzens (Xinzhai), Kultivierung von Jing-Qi-Shen, das Umkehren des Lichts (Huiguang) im Geistigen Auge und die binäre 4.096-Zustandsmatrix des I Ging."}], "page_title": "DER INNERE GURU — Bibliothek, Kurs & Spiritualität", "iching_intro": "Erkunde die 64 Hexagramme mit ihren Kernhexagrammen und den Archetypen des Früheren Himmels (Fu Xi), oder stelle dem Orakel eine Frage. Quelle: Tabla Avanzada de Correspondencias del I Ching · El I Chingón & kanonische Übersetzung von Richard Wilhelm.", "iching_placeholder": "Gib deine Frage an das I-Ging-Orakel ein...", "iching_filter_placeholder": "🔎 Nach Nummer, Name, Pinyin oder chinesischem Zeichen filtern...", "th_num": "Nr.", "th_symbol": "Symbol", "th_name": "Hexagramm", "th_desc": "Beschreibung", "th_nuclear": "Kern", "th_fuxi": "Früherer Himmel", "th_text": "Text", "iching_counter": "{n} von 64 Hexagrammen angezeigt", "iching_toss_label": "Synchronistischer Münzwurf (Hexagramm #{n})", "iching_alert": "Bitte gib deine Frage an das I-Ging-Orakel ein.", "or_diag": "✨ Diagnose des Orakels", "or_hex": "Hexagramm", "or_query": "Frage:", "or_draw": "Orakelwurf", "or_wilhelm": "📖 Kanonischer Text von Wilhelm auf El I Chingón ↗", "or_present": "🎯 Gegenwärtige Situation:", "or_nuclear": "🧬 Verborgener Kernsame (Innerer Vektor):", "or_fuxi": "🌌 Archetyp des Früheren Himmels (Fu Xi):", "or_synth_title": "🕉️ Synthese des Inneren Gurus:", "or_synth": "Die Antwort, die du suchst, liegt nicht in der äußeren Reaktion, sondern in der Ausrichtung deines Bewusstseins. Hexagramm #{h} ({name}) zeigt, dass die verborgene, heranreifende Ursache #{nn} ({nuc}) ist. Erzwinge die Ereignisse nicht und lass dich von vergänglichen Erscheinungen nicht beunruhigen: Verankere deinen Geist im gegenwärtigen Christusbewusstsein und lass das Tao ungehindert fließen.", "or_source": "📌 Offizielle Quelle & Kanonische Zuschreibung:", "or_wilhelm_trans": "Traditionelle kanonische Übersetzung von <strong>Richard Wilhelm</strong> (am deutschen Originaltext überprüft).", "or_composition": "☯️ Aufbau des Hexagramms", "or_upper": "Oben", "or_lower": "Unten", "or_guru_title": "📖 Der Guru beantwortet deine Frage", "or_match_q": "Passagen, ausgewählt anhand der Worte deiner Frage.", "or_match_hex": "Passagen, ausgewählt im Einklang mit dem gezogenen Hexagramm.", "or_chapter_word": "Kapitel", "or_read_chapter": "▶ Das ganze Kapitel lesen und hören", "or_read_letter": "▶ Den vollständigen Text lesen", "or_practice_title": "🌿 Empfohlene Übung für heute", "or_share_wa": "📲 Per WhatsApp senden", "or_share_mail": "✉️ Per E-Mail senden", "or_copy": "📋 Antwort kopieren", "or_copied": "Antwort kopiert!", "or_mail_subject": "Antwort des Orakels — Der Innere Guru", "course_hex_label": "☯️ Hexagramm des Tages", "course_hex_btn": "Das Orakel befragen", "btn_dl_iching_pdf": "📥 I-Ging-PDF (64 Hexagramme)", "voice_label": "🎙️ Stimme:", "voice_fem": "👩 Weiblich (sanft)", "voice_masc": "👨 Männlich (sanft)", "voice_diego": "🎤 Diego Kasper (Originalstimme)"}, "it-IT": {"title": "🕉️ IL GURU INTERIORE — Biblioteca, Corso & Spiritualità", "subtitle": "Piano di Studio di 365 Giorni • Le Lettere di Cristo (1 a 9 + Appendici Transcritte) • Sri Yukteswar • Yogananda • Buddismo • Tao & I Ching", "banner_top_prefix": "✨ Pensiero del Giorno", "day_word": "Giorno", "of_word": "di", "btn_prev_day": "◀ Giorno Precedente", "btn_next_day": "Giorno Successivo ▶", "btn_dl_single_html": "📦 Scarica 1 File Unico HTML", "btn_dl_wp_plugin": "🔌 Plugin WordPress (.ZIP)", "btn_dl_wp_theme": "🎨 Tema WordPress (.ZIP)", "vib_label": "🎵 Vibrazione Sonora di Sottofondo (Scopo):", "lang_label": "🌍 Lingua:", "vib_active_suffix": "Hz Attivo", "vib_off": "🔇 Suono Disattivato (Silenzio)", "vib_432": "🌿 432 Hz — Pace Interiore, Calma & Armonia Naturale", "vib_528": "💚 528 Hz — Guarigione Cellulare, Vitalità & Amore (Prana / Qi)", "vib_639": "🤝 639 Hz — Armonia nelle Relazioni & Perdono", "vib_741": "💡 741 Hz — Chiarezza Mentale, Intuizione & Dissoluzione dell'Ego", "vib_852": "👁️ 852 Hz — Risveglio dell'Occhio Spirituale (Kutastha / Fiore d'Oro)", "vib_963": "👑 963 Hz — Coscienza Cristica & Unità Suprema (Samadhi)", "nav_365": "📅 Corso di 365 Giorni", "nav_cartas": "📜 Lettere di Cristo (1 a 9 + Appendici Transcritte)", "nav_reader": "🎙️ Lettore Audio Sincronizzato (La Tua Voce)", "nav_13_titles": "📑 Tutti i 13 Capitoli Unificati", "nav_18_sources": "🏛️ Le 18 Opere Sacre", "nav_iching": "☯️ I Ching Avanzato & Oracolo", "nav_iching_ext": "🌐 Tabella Completa (El I Chingón) ↗", "sec_iching_heading": "☯️ Tabella Avanzata di Corrispondenze dell'I Ching · El I Chingón", "btn_open_full_iching": "🌐 Apri Piattaforma Completa I Ching in Nuova Scheda ↗", "btn_consult_iching": "Consulta Esagramma ✨", "btn_toss_coins": "🪙 Lancio delle Monete", "master_ebook_title": "📚 Download Principali: E-book Maestro + Corso 365 Giorni + Lettere di Cristo (PDF)", "master_ebook_desc": "Scarica gratuitamente i libri completi in PDF nella lingua scelta o studia direttamente qui sotto nel Piano Guidato di 365 Giorni, nelle Lettere di Cristo Transcritte e nel Lettore Sincronizzato con la tua voce.", "btn_dl_master_pdf": "📥 E-book Maestro Unificato (PDF)", "btn_dl_365_pdf": "📅 Piano di Studio 365 Giorni (PDF)", "btn_dl_cartas_pdf": "📜 Lettere di Cristo 1-9 & Appendici (PDF)", "course_badge": "🎓 Percorso Annuale di Trasformazione della Coscienza", "sec_365_heading": "📅 Piano di Studio Guidato — Corso Completo di 365 Giorni", "btn_activate_day_hz": "🎵 Attiva la Frequenza del Giorno", "btn_listen_synced": "🎙️ Ascolta Audio Sincronizzato", "btn_dl_day_pdf": "📄 Scarica PDF della Lettura", "lbl_day_reading": "📖 Lettura e Studio Fondamentale del Giorno:", "lbl_day_practice": "🧘 Pratica Quotidiana Guidata", "lbl_rec_vib": "Vibrazione Consigliata:", "reader_header": "📖 Lettore Sincronizzato Parola per Parola", "opt_type_ebook": "📖 Testo Completo del Capitolo", "opt_type_video3m": "🎬 Copione Video (3 Minuti)", "opt_type_short60s": "⚡ Sintesi Breve (60s)", "btn_play_sync": "▶️ Ascolta con Testo Sincronizzato", "btn_pause_sync": "⏸️ Pausa Lettura Sincronizzata", "sec_cartas_heading": "📜 Le Lettere di Cristo & Appendici — Materiale Completo Transcritto (Lettere 1 a 9 + 5 Appendici + PDF)", "btn_dl_this_letter_pdf": "📄 Scarica PDF di Questa Lettera", "btn_read_in_panel": "📖 Leggi nel Pannello Sopra", "btn_view_pdf_browser": "👁️ Apri PDF nel Browser", "btn_dl_all_cartas_book": "📚 Scarica Tutte le 9 Lettere + Appendici (PDF Unico)", "sec_titles_heading": "📑 Tutti i 13 Titoli & Capitoli Unificati (Testo Completo + PDF Scaricabile + Audio Sincronizzato)", "lbl_sources_line": "📚 Fonti:", "btn_read_listen": "📖 Leggi & Ascolta Sincronizzato", "btn_dl_pdf": "📄 Scarica PDF", "btn_dl_mp3": "🎵 Scarica Audio (.MP3)", "btn_watch_short": "📱 Video Short (.MP4)", "btn_watch_vid": "📺 Video 16:9 (.MP4)", "sec_canon_heading": "🏛️ Le 18 Opere & Fonti Sacre della Nostra Biblioteca", "sources_cards": [{"h": "1. Swami Sri Yukteswar Giri", "s": "La Scienza Sacra (Kaivalya Darsanam — 1894)", "p": "Dimostra l'unità essenziale tra i Sutra Vedici e i Vangeli Cristiani, la natura di Sat-Chit-Ananda, il suono sacro di Pranava (Aum) e l'evoluzione della coscienza attraverso i cicli astronomici (Dwapara Yuga)."}, {"h": "2. Paramahansa Yogananda", "s": "Autobiografia di uno Yogi (1946), La Scienza della Religione, Affermazioni Scientifiche di Guarigione & Dove Splende la Luce", "p": "La scienza pratica della meditazione Kriya Yoga, la guarigione tramite la Forza di Volontà e l'Energia Cosmica (Prana), la comunione nel Centro Cristico (Kutastha) e i pensieri quotidiani d'illuminazione."}, {"h": "3. Le Lettere di Cristo e le loro Appendici", "s": "Lettere 1 a 9 + 5 Articoli e Appendici Complementari (Trascrizione Completa Sopra)", "p": "La rivelazione della Fonte come Coscienza Amorosa Universale (Padre-Madre Vita), la fisica spirituale della materia e il superamento degli impulsi magnetici dell'Ego (adesione e rifiuto)."}, {"h": "4. Archivi Audiovisivi del Lignaggio", "s": "Eternal Yogi (@eternalyogi88) & Goldene Füsschen (@Goldenefusschen)", "p": "Meditazioni e insegnamenti del lignaggio di Mahavatar Babaji e Yogananda uniti alle letture integrali delle Lettere di Cristo da parte di Gleide Neubaner."}, {"h": "5. Buddismo Essenziale (4 Opere Classiche)", "s": "Il Dhammapada, Sutra del Cuore, Sutra del Diamante, Sutra del Loto & Bardo Thödol", "p": "Gli insegnamenti diretti di Gautama Buddha sulla mente creatrice, il vuoto luminoso di pura coscienza (Śūnyatā), la Natura di Buddha universale e la Chiara Luce Immortale."}, {"h": "6. Radici Vediche & Yoga Classico (3 Opere)", "s": "La Bhagavad Gita, Yoga Sutra di Patanjali & Upanishad Principali / Vivekachudamani", "p": "La vittoria dell'Anima sull'Ego nella battaglia interiore, l'acquietamento delle onde mentali (Yogas Chitta Vritti Nirodhah) e la Non-Dualità (Tat Tvam Asi)."}, {"h": "7. Cristianesimo Mistico & Gnostico (3 Opere)", "s": "Il Vangelo di Tommaso, La Vita di Gesù in India (Notovitch) & Meister Eckhart", "p": "I detti originali di Gesù sulla Presenza Divina immanente in tutta la creazione, i suoi anni sull'Himalaya e la Scintilla Divina nell'anima."}, {"h": "8. Saggezza Millenaria Cinese del Tao & I Ching (7 Opere)", "s": "Tao Te Ching, Zhuangzi, Liezi, Nei-yeh, Huangdi Neijing, Il Segreto del Fiore d'Oro & Protocollo I Ching (El I Chingón / Wilhelm)", "p": "Il flusso senza sforzo (Wu Wei), il Digiuno del Cuore (Xinzhai), la coltivazione di Jing-Qi-Shen, la tecnica di Invertire la Luce (Huiguang) nell'Occhio Spirituale e la matrice binaria di 4.096 stati dell'I Ching."}], "page_title": "IL GURU INTERIORE — Biblioteca, Corso & Spiritualità", "iching_intro": "Esplora i 64 esagrammi con i loro esagrammi nucleari e gli archetipi del Cielo Anteriore (Fu Xi), oppure poni una domanda all'Oracolo. Fonte: Tabla Avanzada de Correspondencias del I Ching · El I Chingón & traduzione canonica di Richard Wilhelm.", "iching_placeholder": "Scrivi la tua domanda all'Oracolo dell'I Ching...", "iching_filter_placeholder": "🔎 Filtra per numero, nome, pinyin o carattere cinese...", "th_num": "N.", "th_symbol": "Simbolo", "th_name": "Esagramma", "th_desc": "Descrizione", "th_nuclear": "Nucleare", "th_fuxi": "Cielo Anteriore", "th_text": "Testo", "iching_counter": "Visualizzati {n} esagrammi su 64", "iching_toss_label": "Lancio Sincronico delle Monete (Esagramma #{n})", "iching_alert": "Per favore, scrivi la tua domanda per l'Oracolo dell'I Ching.", "or_diag": "✨ Diagnosi dell'Oracolo", "or_hex": "Esagramma", "or_query": "Domanda:", "or_draw": "Lancio dell'Oracolo", "or_wilhelm": "📖 Testo Canonico di Wilhelm su El I Chingón ↗", "or_present": "🎯 Situazione Presente:", "or_nuclear": "🧬 Seme Nucleare Nascosto (Vettore Interno):", "or_fuxi": "🌌 Archetipo del Cielo Anteriore (Fu Xi):", "or_synth_title": "🕉️ Sintesi del Guru Interiore:", "or_synth": "La risposta che cerchi non sta nella reazione esterna, ma nell'allineamento della tua coscienza. L'Esagramma #{h} ({name}) mostra che la causa nascosta in gestazione è #{nn} ({nuc}). Non forzare gli eventi e non lasciarti turbare dalle apparenze passeggere: ancora la tua mente nella Coscienza Cristica presente e lascia che il Tao fluisca senza ostacoli.", "or_source": "📌 Fonte Ufficiale & Attribuzione Canonica:", "or_wilhelm_trans": "Traduzione canonica tradizionale di <strong>Richard Wilhelm</strong> (confrontata con il testo originale tedesco).", "or_composition": "☯️ Composizione dell'esagramma", "or_upper": "Sopra", "or_lower": "Sotto", "or_guru_title": "📖 Il Guru risponde alla tua domanda", "or_match_q": "Brani scelti a partire dalle parole della tua domanda.", "or_match_hex": "Brani scelti in sintonia con l'esagramma estratto.", "or_chapter_word": "Capitolo", "or_read_chapter": "▶ Leggi e ascolta il capitolo completo", "or_read_letter": "▶ Leggi il testo completo", "or_practice_title": "🌿 Pratica suggerita per oggi", "or_share_wa": "📲 Invia via WhatsApp", "or_share_mail": "✉️ Invia per e-mail", "or_copy": "📋 Copia la risposta", "or_copied": "Risposta copiata!", "or_mail_subject": "Risposta dell'Oracolo — Il Guru Interiore", "course_hex_label": "☯️ Esagramma del giorno", "course_hex_btn": "Consulta l'Oracolo", "btn_dl_iching_pdf": "📥 PDF dell'I Ching (64 esagrammi)", "voice_label": "🎙️ Voce:", "voice_fem": "👩 Femminile (dolce)", "voice_masc": "👨 Maschile (dolce)", "voice_diego": "🎤 Diego Kasper (voce originale)"}};
     const COMPENDIO_MULTI = {
   "pt-BR": [
@@ -38133,6 +38290,7 @@
           </div>
           <button class="btn btn-navy" onclick="consultarHexagramaDoDia(${hexDia.num})">☯️ ${ui.course_hex_btn}</button>
         </div>
+        ${montarBlocoBabajiParaDia365(d.day)}
       `;
     }
 
@@ -38681,6 +38839,26 @@
             <button class="btn" style="font-size:0.78rem; padding:4px 10px;" onclick="abrirCartaDaResposta('${carta.id}')">${ui.or_read_letter}</button>
           </div>
         </div>
+        ${(() => {
+          const bMatch = buscarBabajiEGlossarioOraculo(q, h.num);
+          if (!bMatch) return "";
+          const bui = obterBabajiUI();
+          return `
+            <div style="background:#FFFEFA; border:1.5px solid #F59E0B; border-radius:10px; padding:14px 16px; margin-bottom:12px;">
+              <div style="margin-bottom:10px;">
+                <div style="font-weight:800; color:#B45309; font-size:0.9rem;">${escHtml(bui.or_babaji_title)} #${String(bMatch.ch.num).padStart(2,'0')} — ${escHtml(bMatch.ch.title)}</div>
+                <p style="font-size:0.9rem; color:#1E293B; line-height:1.6; margin:4px 0 6px;">${escHtml(recortar(bMatch.ch.synthesis[0] || "", 520))}</p>
+                <button class="btn btn-navy" style="font-size:0.78rem; padding:4px 10px;" onclick="irParaAulaBabaji(${bMatch.ch.num})">${escHtml(bui.day_open_lesson_btn)} (#${String(bMatch.ch.num).padStart(2,'0')})</button>
+              </div>
+              <div style="border-top:1px dashed #FDE68A; padding-top:10px;">
+                <div style="font-weight:800; color:var(--navy-accent); font-size:0.9rem;">${escHtml(bui.or_glossary_title)} ${escHtml(bMatch.gl.term)}</div>
+                <p style="font-size:0.88rem; color:#334155; line-height:1.55; margin:4px 0;">${escHtml(bMatch.gl.definition)}</p>
+                <p style="font-size:0.86rem; color:#065F46; line-height:1.5; margin:4px 0 6px;"><strong>${escHtml(bui.gl_b3)}</strong> ${escHtml(bMatch.gl.application)}</p>
+                <button class="btn btn-gold" style="font-size:0.78rem; padding:4px 10px;" onclick="abrirModalGlossarioBabaji('${bMatch.gl.id}')">${escHtml(bui.or_open_glossary_btn)}</button>
+              </div>
+            </div>
+          `;
+        })()}
 
         <div style="background:#FFFBEB; border:1px solid #FDE68A; border-radius:8px; padding:12px 14px; margin-bottom:12px;">
           <strong style="color:#92400E; font-size:0.88rem; display:block; margin-bottom:4px;">${ui.or_synth_title}</strong>
@@ -38830,6 +39008,7 @@
       renderizarCartasDeCristoTranscritas();
       renderizarListaCompletaTitulos();
       renderizarCartoes18Fontes();
+      atualizarIdiomaSecoesBabaji();
       const elNavIChing = document.getElementById("navBtnIChing");
       if (elNavIChing) elNavIChing.innerText = PERGUNTAR_UI[idiomaAtual].iching;
       const elSecIChing = document.getElementById("secIChingHeading");
@@ -38894,6 +39073,411 @@
         }
       });
     }
+
+
+    // ============================================================================
+    // INTEGRAÇÃO TOTAL MAHAVATAR BABAJI: 365 AULAS + 24 AULAS MESTRAS + 226 VERBETES + 392 VÍDEOS
+    // ============================================================================
+    let aulaBabajiAtual = 1;
+    let letraGlossarioBabaji = "ALL";
+
+    function obterBabajiIdioma() {
+      if (typeof BABAJI_DATA === "undefined" || !BABAJI_DATA.langs) return null;
+      return BABAJI_DATA.langs[idiomaAtual] || BABAJI_DATA.langs["pt-BR"] || BABAJI_DATA.langs["en-US"];
+    }
+    function obterBabajiUI() {
+      return BABAJI_UI[idiomaAtual] || BABAJI_UI["pt-BR"];
+    }
+
+    function montarBlocoBabajiParaDia365(diaNum) {
+      const bLang = obterBabajiIdioma();
+      if (!bLang || !BABAJI_DATA.links_365) return "";
+      const bui = obterBabajiUI();
+      const lnk = BABAJI_DATA.links_365[diaNum - 1] || BABAJI_DATA.links_365[0];
+      const ch = bLang.chapters.find(c => c.num === lnk.ch_num) || bLang.chapters[0];
+      const q = (ch.quotes && ch.quotes.length) ? ch.quotes[lnk.quote_idx % ch.quotes.length] : null;
+      const glItems = (lnk.glossary_ids || []).map(id => bLang.glossary.find(g => g.id === id)).filter(Boolean);
+
+      const qHtml = q ? `
+        <div style="background:#FFFFFF; border-left:3.5px solid #D97706; padding:10px 14px; border-radius:6px; margin:10px 0;">
+          <div style="font-style:italic; color:#1E293B; font-size:0.95rem;">&ldquo;${escHtml(q.text)}&rdquo;</div>
+          ${idiomaAtual !== "en-US" && q.text_en ? `<details style="margin-top:5px; font-size:0.82rem; color:#64748B;"><summary style="cursor:pointer;">${escHtml(bui.day_orig_en_toggle)}</summary><div style="margin-top:4px; font-style:italic;">&ldquo;${escHtml(q.text_en)}&rdquo;</div></details>` : ""}
+          <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button class="btn btn-navy" style="font-size:0.78rem; padding:4px 10px;" onclick="irParaAulaBabaji(${ch.num})">${escHtml(bui.day_open_lesson_btn)} (#${String(ch.num).padStart(2,'0')})</button>
+            <a class="btn btn-gold" style="font-size:0.78rem; padding:4px 10px;" href="${escHtml(q.url)}" target="_blank" rel="noopener">${escHtml(bui.day_watch_vid_btn)} #${String(q.seq).padStart(3,'0')} ↗</a>
+            <a class="btn" style="font-size:0.78rem; padding:4px 10px;" href="${escHtml(q.gdoc_url)}" target="_blank" rel="noopener">${escHtml(bui.day_raw_doc_btn)} Vol.${String(q.gdoc_part).padStart(2,'0')} ↗</a>
+          </div>
+        </div>` : "";
+
+      const pillsHtml = glItems.map(g =>
+        `<button type="button" class="babaji-gl-pill" onclick="abrirModalGlossarioBabaji('${g.id}')">📖 ${escHtml(g.term)}</button>`
+      ).join(" ");
+
+      return `
+        <div style="background:#FFFEFA; border:1.5px solid #F59E0B; border-radius:12px; padding:14px 18px; margin-top:14px;">
+          <div style="font-size:0.78rem; font-weight:800; color:#B45309; text-transform:uppercase; letter-spacing:0.6px;">${escHtml(bui.day_babaji_badge)}</div>
+          <div style="font-weight:800; color:var(--navy-accent); font-size:1.02rem; margin-top:3px;">
+            ${escHtml(bui.day_babaji_lesson_lbl)} #${String(ch.num).padStart(2,'0')} — ${escHtml(ch.title)}
+          </div>
+          ${qHtml}
+          <div style="margin-top:10px;">
+            <div style="font-size:0.84rem; font-weight:700; color:var(--navy-accent); margin-bottom:6px;">${escHtml(bui.day_glossary_lbl)}</div>
+            <div style="display:flex; gap:7px; flex-wrap:wrap;">${pillsHtml}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function buscarBabajiEGlossarioOraculo(q, hNum) {
+      const bLang = obterBabajiIdioma();
+      if (!bLang) return null;
+      const tokens = q ? tokensPergunta(q) : [];
+      // Match best Babaji chapter
+      let bestCh = bLang.chapters[(hNum - 1) % bLang.chapters.length];
+      let bestScore = -1;
+      if (tokens.length) {
+        bLang.chapters.forEach(c => {
+          const hay = normalizarTexto(c.title + " " + c.synthesis.join(" ") + " " + c.practice_title);
+          let sc = 0;
+          tokens.forEach(t => { if (hay.includes(t)) sc += (normalizarTexto(c.title).includes(t) ? 5 : 2); });
+          if (sc > bestScore) { bestScore = sc; bestCh = c; }
+        });
+      }
+      // Match best Glossary entry
+      let bestGl = bLang.glossary[(hNum * 3) % bLang.glossary.length];
+      let bestGlSc = -1;
+      if (tokens.length) {
+        bLang.glossary.forEach(g => {
+          const hay = normalizarTexto(g.term + " " + g.term_en + " " + g.definition + " " + g.application);
+          let sc = 0;
+          tokens.forEach(t => { if (hay.includes(t)) sc += (normalizarTexto(g.term + " " + g.term_en).includes(t) ? 6 : 2); });
+          if (sc > bestGlSc) { bestGlSc = sc; bestGl = g; }
+        });
+      }
+      return { ch: bestCh, gl: bestGl };
+    }
+
+    function irParaAulaBabaji(num) {
+      aulaBabajiAtual = num;
+      const selCat = document.getElementById("selBabajiCat");
+      if (selCat) selCat.value = "ALL";
+      popularSeletoresAulasBabaji();
+      selecionarAulaBabaji(num);
+      const sec = document.getElementById("secao-aulas-babaji");
+      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function carregarAulaBabajiNoLeitor(num) {
+      const bLang = obterBabajiIdioma();
+      if (!bLang) return;
+      const ch = bLang.chapters.find(c => c.num === num) || bLang.chapters[0];
+      document.getElementById("readerActiveTitle").innerText = `🕉️ Babaji #${String(ch.num).padStart(2,'0')} — ${ch.title}`;
+      const texto = [
+        `${ch.title}.`,
+        ...ch.synthesis,
+        `${obterBabajiUI().lbl_practice_box} ${ch.practice_title}.`,
+        ...ch.practice_steps
+      ].join("\n\n");
+      construirSpansSincronizados(texto);
+      document.getElementById("readerPanelSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function popularSeletoresAulasBabaji() {
+      const bLang = obterBabajiIdioma();
+      if (!bLang) return;
+      const bui = obterBabajiUI();
+      const selCat = document.getElementById("selBabajiCat");
+      const selCh = document.getElementById("selBabajiCh");
+      if (!selCat || !selCh) return;
+
+      const curCat = selCat.value || "ALL";
+      selCat.innerHTML = `<option value="ALL">${escHtml(bui.filter_all_cats)}</option>` +
+        bLang.categories.map(c => `<option value="${c.id}">Cat. ${c.roman} — ${escHtml(c.title)} (${c.video_count})</option>`).join("");
+      selCat.value = curCat;
+
+      const chFiltrados = bLang.chapters.filter(c => curCat === "ALL" || c.cat_id === curCat);
+      if (!chFiltrados.some(c => c.num === aulaBabajiAtual) && chFiltrados.length) {
+        aulaBabajiAtual = chFiltrados[0].num;
+      }
+      selCh.innerHTML = chFiltrados.map(c =>
+        `<option value="${c.num}">#${String(c.num).padStart(2,'0')} — ${escHtml(c.title)}</option>`
+      ).join("");
+      selCh.value = String(aulaBabajiAtual);
+    }
+
+    function filtrarCatAulaBabaji(catId) {
+      popularSeletoresAulasBabaji();
+      selecionarAulaBabaji(aulaBabajiAtual);
+    }
+
+    function mudarAulaBabaji(delta) {
+      let n = aulaBabajiAtual + delta;
+      if (n < 1) n = 24;
+      if (n > 24) n = 1;
+      document.getElementById("selBabajiCat").value = "ALL";
+      popularSeletoresAulasBabaji();
+      selecionarAulaBabaji(n);
+    }
+
+    function selecionarAulaBabaji(num) {
+      const bLang = obterBabajiIdioma();
+      if (!bLang) return;
+      aulaBabajiAtual = num;
+      const selCh = document.getElementById("selBabajiCh");
+      if (selCh) selCh.value = String(num);
+
+      const bui = obterBabajiUI();
+      const ch = bLang.chapters.find(c => c.num === num) || bLang.chapters[0];
+      const cat = bLang.categories.find(c => c.id === ch.cat_id) || bLang.categories[0];
+      const vidsAula = (BABAJI_DATA.videos || []).filter(v => v.chapter_num === ch.num);
+
+      const quotesHtml = (ch.quotes || []).map(q => `
+        <div style="background:#FFFBEB; border-left:4px solid #D97706; padding:10px 14px; border-radius:8px; margin-bottom:10px;">
+          <div style="font-style:italic; color:#0F172A;">&ldquo;${escHtml(q.text)}&rdquo;</div>
+          <div style="margin-top:5px; font-size:0.82rem; font-weight:700; color:#92400E;">
+            &mdash; <a href="${escHtml(q.url)}" target="_blank" rel="noopener" style="color:#1E3A8A;">Video #${String(q.seq).padStart(3,'0')}: ${escHtml(q.title)} ↗</a>
+            &bull; <a href="${escHtml(q.gdoc_url)}" target="_blank" rel="noopener" style="color:#B45309;">Google Doc Vol.${String(q.gdoc_part).padStart(2,'0')} ↗</a>
+          </div>
+        </div>
+      `).join("");
+
+      const box = document.getElementById("babajiActiveLessonBox");
+      if (!box) return;
+      box.innerHTML = `
+        <div style="background:var(--bg-soft); border-left:4px solid var(--navy-accent); padding:10px 14px; border-radius:8px; margin-bottom:14px;">
+          <div style="font-size:0.78rem; font-weight:800; color:var(--gold-accent); text-transform:uppercase;">Category ${cat.roman} &mdash; ${escHtml(cat.title)}</div>
+          <div style="font-size:0.88rem; color:var(--text-secondary); margin-top:3px;">${escHtml(cat.overview)}</div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h3 style="font-size:1.28rem; color:var(--navy-accent);">#${String(ch.num).padStart(2,'0')} — ${escHtml(ch.title)}</h3>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-gold" onclick="selecionarVibracaoSonora('${ch.hz}')">${escHtml(bui.btn_activate_hz)} (${ch.hz} Hz)</button>
+            <button class="btn btn-navy" onclick="carregarAulaBabajiNoLeitor(${ch.num})">${escHtml(bui.btn_send_to_reader)}</button>
+          </div>
+        </div>
+
+        ${ch.synthesis.map(p => `<p style="color:var(--text-primary); margin-bottom:12px; line-height:1.74;">${escHtml(p)}</p>`).join("")}
+
+        <div style="margin:14px 0;">
+          <strong style="color:var(--navy-accent); display:block; margin-bottom:6px;">${escHtml(bui.lbl_takeaways)}</strong>
+          <ul style="padding-left:20px; color:var(--text-secondary);">
+            ${ch.key_takeaways.map(k => `<li style="margin-bottom:5px;">${escHtml(k)}</li>`).join("")}
+          </ul>
+        </div>
+
+        <div style="margin:14px 0;">
+          <strong style="color:var(--gold-accent); display:block; margin-bottom:8px;">${escHtml(bui.lbl_voices)}</strong>
+          ${quotesHtml}
+        </div>
+
+        <div style="background:#ECFDF5; border:1.5px solid #A7F3D0; border-radius:10px; padding:14px 18px; margin-top:14px;">
+          <strong style="color:#065F46; display:block; margin-bottom:6px;">${escHtml(bui.lbl_practice_box)} ${escHtml(ch.practice_title)}</strong>
+          <ol style="padding-left:20px; color:#064E3B; font-size:0.95rem;">
+            ${ch.practice_steps.map(s => `<li style="margin-bottom:5px;">${escHtml(s)}</li>`).join("")}
+          </ol>
+        </div>
+
+        <div style="margin-top:14px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          ${vidsAula.slice(0, 14).map(v => `<a class="btn" style="font-size:0.76rem; padding:3px 8px;" href="${escHtml(v.url)}" target="_blank" rel="noopener" title="${escHtml(v.title)}">🎬 #${String(v.seq).padStart(3,'0')} (${v.duration_min}m)</a>`).join("")}
+        </div>
+      `;
+    }
+
+    function popularFiltros392VideosBabaji() {
+      const bLang = obterBabajiIdioma();
+      if (!bLang) return;
+      const bui = obterBabajiUI();
+      const sCat = document.getElementById("selBabajiVideoCat");
+      const sCh = document.getElementById("selBabajiVideoCh");
+      if (!sCat || !sCh) return;
+      sCat.innerHTML = `<option value="ALL">${escHtml(bui.filter_all_cats)}</option>` +
+        bLang.categories.map(c => `<option value="${c.id}">Cat. ${c.roman}: ${escHtml(c.title)} (${c.video_count})</option>`).join("");
+      sCh.innerHTML = `<option value="ALL">${escHtml(bui.videos_all_ch)}</option>` +
+        bLang.chapters.map(c => `<option value="${c.num}">#${String(c.num).padStart(2,'0')}: ${escHtml(c.title)} (${c.video_count})</option>`).join("");
+    }
+
+    function renderizarTabela392VideosBabaji() {
+      const bLang = obterBabajiIdioma();
+      if (!bLang || !BABAJI_DATA.videos) return;
+      const q = normalizarTexto((document.getElementById("inpBabajiVideoSearch") || {}).value || "");
+      const cf = (document.getElementById("selBabajiVideoCat") || {}).value || "ALL";
+      const chf = (document.getElementById("selBabajiVideoCh") || {}).value || "ALL";
+      const tbody = document.getElementById("tbodyBabaji392Videos");
+      if (!tbody) return;
+
+      const chMap = {};
+      bLang.chapters.forEach(c => { chMap[c.num] = c.title; });
+
+      const filtrados = BABAJI_DATA.videos.filter(v => {
+        if (cf !== "ALL" && v.cat_id !== cf) return false;
+        if (chf !== "ALL" && String(v.chapter_num) !== chf) return false;
+        if (!q) return true;
+        return normalizarTexto(`#${String(v.seq).padStart(3,'0')} ${v.title} ${chMap[v.chapter_num] || ""}`).includes(q);
+      });
+
+      const info = document.getElementById("babajiVideoCountInfo");
+      if (info) info.innerText = `${filtrados.length} / ${BABAJI_DATA.videos.length} videos`;
+
+      tbody.innerHTML = filtrados.map(v => `
+        <tr style="border-bottom:1px solid var(--border-light);">
+          <td style="padding:7px 10px; font-weight:800; color:var(--navy-accent);">#${String(v.seq).padStart(3,'0')}</td>
+          <td style="padding:7px 10px;"><a href="${escHtml(v.url)}" target="_blank" rel="noopener" style="color:var(--navy-accent); font-weight:600; text-decoration:none;">${escHtml(v.title)} ↗</a></td>
+          <td style="padding:7px 10px; font-size:0.82rem; color:var(--text-secondary);"><strong>Cat.${v.cat_roman}</strong> &bull; #${String(v.chapter_num).padStart(2,'0')} ${escHtml(chMap[v.chapter_num] || "")}</td>
+          <td style="padding:7px 10px; font-size:0.82rem;">${v.duration_min}m</td>
+          <td style="padding:7px 10px;"><a href="${escHtml(v.gdoc_url)}" target="_blank" rel="noopener" style="font-size:0.78rem; font-weight:700; color:var(--gold-accent);">Vol.${String(v.gdoc_part).padStart(2,'0')} ↗</a></td>
+        </tr>
+      `).join("");
+    }
+
+    function popularControlesGlossarioBabaji() {
+      const bLang = obterBabajiIdioma();
+      if (!bLang) return;
+      const bui = obterBabajiUI();
+      const selDom = document.getElementById("selBabajiGlossaryDomain");
+      const azBar = document.getElementById("babajiAzBar");
+      if (!selDom || !azBar) return;
+
+      const doms = Array.from(new Set(bLang.glossary.map(g => g.domain))).sort();
+      selDom.innerHTML = `<option value="ALL">${escHtml(bui.gl_all_domains)}</option>` +
+        doms.map(d => `<option value="${escHtml(d)}">${escHtml(d)}</option>`).join("");
+
+      const letras = ["ALL", ...Array.from(new Set(bLang.glossary.map(g => g.letter))).sort()];
+      azBar.innerHTML = "";
+      letras.forEach(l => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "babaji-az-btn" + (l === letraGlossarioBabaji ? " active" : "");
+        b.innerText = l === "ALL" ? `${bui.gl_all_btn} (${bLang.glossary.length})` : l;
+        b.onclick = () => {
+          letraGlossarioBabaji = l;
+          popularControlesGlossarioBabaji();
+          renderizarSuperGlossarioBabaji();
+        };
+        azBar.appendChild(b);
+      });
+    }
+
+    function htmlCardVerbeteGlossario(g, bui) {
+      const qHtml = g.quote ? `
+        <div style="background:#FFFBEB; border-left:3.5px solid #D97706; padding:8px 12px; border-radius:6px; margin:8px 0; font-size:0.9rem;">
+          <strong>${escHtml(bui.gl_b4)}</strong> <em>&ldquo;${escHtml(g.quote.text)}&rdquo;</em>
+          &mdash; <a href="${escHtml(g.quote.url)}" target="_blank" rel="noopener" style="color:var(--navy-accent); font-weight:700;">Video #${String(g.quote.seq).padStart(3,'0')} ↗</a>
+        </div>` : "";
+
+      const vids = (g.top_videos || []).map(v =>
+        `<a class="btn" style="font-size:0.75rem; padding:2px 8px;" href="${escHtml(v.url)}" target="_blank" rel="noopener">🎬 #${String(v.seq).padStart(3,'0')}</a>`
+      ).join(" ");
+
+      return `
+        <div class="babaji-gl-card" id="gl-${g.id}">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+            <h3 style="font-size:1.12rem; color:var(--navy-accent); font-weight:800;">
+              ${escHtml(g.term)}
+              ${idiomaAtual !== "en-US" && g.term !== g.term_en ? `<span style="font-size:0.82rem; font-weight:600; color:#64748B;"> (${escHtml(g.term_en)})</span>` : ""}
+            </h3>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <span style="background:#FEF3C7; color:#92400E; font-size:0.75rem; font-weight:700; padding:2px 9px; border-radius:99px;">${escHtml(g.domain)}</span>
+              <span style="background:#F1F5F9; color:#475569; font-size:0.75rem; font-weight:600; padding:2px 9px; border-radius:99px;">${fmt(bui.gl_videos_count, { v: g.video_count, m: g.mention_count })}</span>
+            </div>
+          </div>
+          <p style="font-size:0.94rem; margin:5px 0;"><strong>${escHtml(bui.gl_b1)}</strong> ${escHtml(g.definition)}</p>
+          <p style="font-size:0.94rem; margin:5px 0;"><strong>${escHtml(bui.gl_b2)}</strong> ${escHtml(g.mechanism)}</p>
+          <p style="font-size:0.94rem; margin:5px 0;"><strong>${escHtml(bui.gl_b3)}</strong> ${escHtml(g.application)}</p>
+          ${qHtml}
+          <div style="margin-top:8px; padding-top:6px; border-top:1px dashed var(--border-light); font-size:0.84rem; display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <strong>${escHtml(bui.gl_b5)}</strong>
+            <span style="color:var(--text-secondary);">${escHtml((g.related || []).join(" • "))}</span>
+            ${vids}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderizarSuperGlossarioBabaji() {
+      const bLang = obterBabajiIdioma();
+      if (!bLang) return;
+      const bui = obterBabajiUI();
+      const q = normalizarTexto((document.getElementById("inpBabajiGlossarySearch") || {}).value || "");
+      const dom = (document.getElementById("selBabajiGlossaryDomain") || {}).value || "ALL";
+      const cont = document.getElementById("babajiGlossaryContainer");
+      if (!cont) return;
+
+      const filtrados = bLang.glossary.filter(g => {
+        if (letraGlossarioBabaji !== "ALL" && g.letter !== letraGlossarioBabaji) return false;
+        if (dom !== "ALL" && g.domain !== dom) return false;
+        if (!q) return true;
+        const hay = normalizarTexto(`${g.term} ${g.term_en} ${g.domain} ${g.definition} ${g.mechanism} ${g.application} ${(g.related || []).join(" ")}`);
+        return hay.includes(q);
+      });
+
+      const badge = document.getElementById("babajiGlossaryCounter");
+      if (badge) badge.innerText = fmt(bui.gl_showing, { n: filtrados.length, tot: bLang.glossary.length });
+
+      cont.innerHTML = filtrados.map(g => htmlCardVerbeteGlossario(g, bui)).join("");
+    }
+
+    function resetarSuperGlossarioBabaji() {
+      letraGlossarioBabaji = "ALL";
+      const inp = document.getElementById("inpBabajiGlossarySearch");
+      if (inp) inp.value = "";
+      popularControlesGlossarioBabaji();
+      renderizarSuperGlossarioBabaji();
+    }
+
+    function abrirModalGlossarioBabaji(glId) {
+      const bLang = obterBabajiIdioma();
+      if (!bLang) return;
+      const bui = obterBabajiUI();
+      const g = bLang.glossary.find(x => x.id === glId);
+      if (!g) return;
+      const modal = document.getElementById("babajiGlossaryModal");
+      const content = document.getElementById("babajiGlossaryModalContent");
+      content.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span style="font-size:0.78rem; font-weight:800; color:var(--gold-accent); text-transform:uppercase;">${escHtml(bui.sec_glossary_heading)}</span>
+          <button class="btn btn-navy" onclick="fecharModalGlossarioBabaji()">${escHtml(bui.modal_close)}</button>
+        </div>
+        ${htmlCardVerbeteGlossario(g, bui)}
+      `;
+      modal.style.display = "flex";
+    }
+
+    function fecharModalGlossarioBabaji() {
+      const modal = document.getElementById("babajiGlossaryModal");
+      if (modal) modal.style.display = "none";
+    }
+
+    function atualizarIdiomaSecoesBabaji() {
+      const bLang = obterBabajiIdioma();
+      if (!bLang) return;
+      const bui = obterBabajiUI();
+      const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.innerText = t; };
+      setTxt("navBtnBabajiLessons", bui.nav_lessons);
+      setTxt("navBtnBabajiGlossary", bui.nav_glossary);
+      setTxt("btnDlBabajiPdf", bui.btn_dl_babaji_pdf);
+      setTxt("btnOpenBabajiGDoc", bui.btn_open_babaji_gdoc);
+      setTxt("babajiLessonsKicker", bui.sec_lessons_kicker);
+      setTxt("babajiLessonsHeading", bui.sec_lessons_heading);
+      setTxt("btnPrevBabajiCh", bui.prev_lesson);
+      setTxt("btnNextBabajiCh", bui.next_lesson);
+      setTxt("babajiVideosDrawerSummary", bui.videos_drawer_summary);
+      setTxt("babajiGlossaryKicker", bui.sec_glossary_kicker);
+      setTxt("babajiGlossaryHeading", bui.sec_glossary_heading);
+      setTxt("btnBabajiGlossaryReset", bui.gl_reset);
+      const vInp = document.getElementById("inpBabajiVideoSearch");
+      if (vInp) vInp.placeholder = bui.videos_search_ph;
+      const gInp = document.getElementById("inpBabajiGlossarySearch");
+      if (gInp) gInp.placeholder = bui.gl_search_ph;
+
+      popularSeletoresAulasBabaji();
+      selecionarAulaBabaji(aulaBabajiAtual);
+      popularFiltros392VideosBabaji();
+      renderizarTabela392VideosBabaji();
+      popularControlesGlossarioBabaji();
+      renderizarSuperGlossarioBabaji();
+    }
+
 
     iniciarSincronizacaoAudio();
     mudarIdioma("pt-BR");
